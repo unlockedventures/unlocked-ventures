@@ -223,3 +223,9 @@ Prefer staging restore + replace/dedupe of globals/arrays, then sync parent
 edge body. `remote-compose-up.sh` now accepts wordmark/`<title>`/aria-label
 markers (`body_looks_like_site`) with `Accept-Encoding: identity`. Shipped via
 `prod-2026.11.20`. Unit: `aidlc/aidlc-docs/units/deploy-edge-health-probe/`.
+
+## Git contributor hygiene (2026-11-30)
+
+`main` was history-rewritten to drop tooling `Co-authored-by` trailers and squash
+the operator tip into three commits (same tree). Do not re-add those trailers.
+Detail: gitignored `automation/2026-11-30-ai-context.md`.
