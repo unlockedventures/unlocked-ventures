@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+Disallow: /studio
+Disallow: /studio/
+
+Sitemap: https://unlockedventures.com/sitemap.xml
