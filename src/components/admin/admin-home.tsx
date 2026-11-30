@@ -4,22 +4,25 @@ import { Gutter, Link, useAuth, useConfig } from '@payloadcms/ui'
 import {
   ArrowUpRight,
   Award,
+  BadgeCheck,
+  Briefcase,
   Headphones,
   Image,
+  Lightbulb,
   Mail,
   Mic,
   Newspaper,
   Radio,
+  Shield,
   Users,
+  type LucideIcon,
 } from 'lucide-react'
 
 import { buildAdminNav, buildAdminSections, type AdminNavItem } from '@/admin/build-admin-sections'
-
-import { useDashboardStats } from '@/hooks/queries/use-dashboard-stats'
+import type { DashboardCollectionSlug } from '@/admin/dashboard-collections'
+import { useDashboardStats, type DashboardStats } from '@/hooks/queries/use-dashboard-stats'
 
 type AccessMap = Record<string, { read?: boolean } | undefined>
-
-type DashboardStats = Record<string, number>
 
 function canReadEntry(
   permissions: { collections?: AccessMap; globals?: AccessMap } | undefined,
@@ -54,7 +57,7 @@ function AdminHomeLinks({ items, stats }: { items: AdminNavItem[]; stats?: Dashb
       {links.length > 0 && (
         <ul className="uv-admin-home__list">
           {links.map((item) => {
-            const count = stats?.[item.link.slug]
+            const count = stats?.[item.link.slug as DashboardCollectionSlug]
 
             return (
               <li key={item.link.slug}>
@@ -64,7 +67,7 @@ function AdminHomeLinks({ items, stats }: { items: AdminNavItem[]; stats?: Dashb
                   {item.link.description && <span>{item.link.description}</span>}
 
                   {count !== undefined && (
-                    <span className="uv-admin-home__count">{count?.toLocaleString()} entries</span>
+                    <span className="uv-admin-home__count">{count.toLocaleString()} entries</span>
                   )}
                 </Link>
               </li>
@@ -76,56 +79,45 @@ function AdminHomeLinks({ items, stats }: { items: AdminNavItem[]; stats?: Dashb
   )
 }
 
-const statItems = [
-  { key: 'users', icon: Users, label: 'Users', href: '/admin/collections/users' },
-  { key: 'media', icon: Image, label: 'Media', href: '/admin/collections/media' },
-  { key: 'awards', icon: Award, label: 'Awards', href: '/admin/collections/awards' },
-  {
-    key: 'news-posts',
-    icon: Newspaper,
-    label: 'News Posts',
-    href: '/admin/collections/news-posts',
-  },
-  {
-    key: 'podcast-audio',
-    icon: Headphones,
-    label: 'Podcast Audio',
-    href: '/admin/collections/podcast-audio',
-  },
-  {
-    key: 'podcast-channels',
-    icon: Radio,
-    label: 'Podcast Channels',
-    href: '/admin/collections/podcast-channels',
-  },
-  {
-    key: 'podcast-episodes',
-    icon: Mic,
-    label: 'Podcast Episodes',
-    href: '/admin/collections/podcast-episodes',
-  },
-  {
-    key: 'contact-messages',
-    icon: Mail,
-    label: 'Contact Messages',
-    href: '/admin/collections/contact-messages',
-  },
-] as const
+type StatItem = {
+  key: DashboardCollectionSlug
+  icon: LucideIcon
+  label: string
+}
+
+/** Labels match collection plural labels in `src/collections/*`. */
+const statItems: StatItem[] = [
+  { key: 'users', icon: Users, label: 'Portal users' },
+  { key: 'roles', icon: Shield, label: 'Roles' },
+  { key: 'media', icon: Image, label: 'All files' },
+  { key: 'awards', icon: Award, label: 'Awards & Recognitions' },
+  { key: 'news-posts', icon: Newspaper, label: 'News and blogs' },
+  { key: 'podcast-audio', icon: Headphones, label: 'Podcast audio' },
+  { key: 'podcast-channels', icon: Radio, label: 'Channels' },
+  { key: 'podcast-episodes', icon: Mic, label: 'Episodes' },
+  { key: 'case-studies', icon: Briefcase, label: 'Success Stories' },
+  { key: 'success-badges', icon: BadgeCheck, label: 'Badges' },
+  { key: 'solutions', icon: Lightbulb, label: 'Solutions' },
+  { key: 'contact-messages', icon: Mail, label: 'Contact messages' },
+]
 
 export function AdminHome() {
   const { config } = useConfig()
   const { permissions } = useAuth()
+  const adminRoute = config.routes.admin
 
   const { data: stats, isPending, isError, error, refetch } = useDashboardStats()
 
   const sections = buildAdminNav(
     buildAdminSections({
-      adminRoute: config.routes.admin,
+      adminRoute,
       collections: config.collections,
       globals: config.globals,
       canRead: (kind, slug) => canReadEntry(permissions, kind, slug),
     }),
   )
+
+  const resolvedStats = !isPending && !isError ? stats : undefined
 
   return (
     <Gutter className="dashboard uv-admin-home">
@@ -135,7 +127,6 @@ export function AdminHome() {
         <p>Manage your website content, media, and podcast episodes in one place.</p>
       </header>
 
-      {/* Overview Statistics */}
       <section className="uv-dashboard-stats" aria-labelledby="dashboard-stats-heading">
         <h2 id="dashboard-stats-heading">Overview</h2>
 
@@ -154,14 +145,18 @@ export function AdminHome() {
         ) : (
           <ul className="uv-dashboard-stats__grid">
             {statItems
-              .filter((item) => stats[item.key] !== undefined)
+              .filter((item) => resolvedStats?.[item.key] !== undefined)
               .map((item) => {
-                const count = stats[item.key]
+                const count = resolvedStats?.[item.key]
                 const Icon = item.icon
 
                 return (
                   <li key={item.key} className="uv-dashboard-stats__item">
-                    <Link href={item.href} prefetch={false} className="uv-dashboard-stats__card">
+                    <Link
+                      href={`${adminRoute}/collections/${item.key}`}
+                      prefetch={false}
+                      className="uv-dashboard-stats__card"
+                    >
                       <span className="uv-dashboard-stats__card-top" aria-hidden="true">
                         <span className="uv-dashboard-stats__icon">
                           <Icon size={20} strokeWidth={1.6} />
@@ -181,10 +176,9 @@ export function AdminHome() {
         )}
       </section>
 
-      {/* Admin Navigation Sections */}
-      {/* {sections.map((section) => {
+      {sections.map((section) => {
         if (section.kind === 'link') {
-          const count = !isPending && !isError ? stats[section.link.slug] : undefined
+          const count = resolvedStats?.[section.link.slug as DashboardCollectionSlug]
 
           return (
             <ul key={section.link.slug} className="uv-admin-home__list">
@@ -195,7 +189,7 @@ export function AdminHome() {
                   {section.link.description && <span>{section.link.description}</span>}
 
                   {count !== undefined && (
-                    <span className="uv-admin-home__count">{count?.toLocaleString()} entries</span>
+                    <span className="uv-admin-home__count">{count.toLocaleString()} entries</span>
                   )}
                 </Link>
               </li>
@@ -212,14 +206,11 @@ export function AdminHome() {
             <h2 id={`admin-group-${section.label}`}>{section.label}</h2>
 
             <div className="uv-admin-home__nested">
-              <AdminHomeLinks
-                items={section.items}
-                stats={!isPending && !isError ? stats : undefined}
-              />
+              <AdminHomeLinks items={section.items} stats={resolvedStats} />
             </div>
           </section>
         )
-      })} */}
+      })}
     </Gutter>
   )
 }

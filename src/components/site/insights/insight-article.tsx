@@ -6,6 +6,7 @@ import { InsightRelated } from '@/components/site/insights/insight-related'
 import { InsightShare } from '@/components/site/insights/insight-share'
 import { InsightToc } from '@/components/site/insights/insight-toc'
 import type { NewsPostDetail } from '@/data/get-news-post'
+import { absoluteUrl } from '@/lib/site-url'
 
 export function InsightArticle({
   post,
@@ -15,7 +16,7 @@ export function InsightArticle({
   copy: InsightsListingCopy
 }) {
   const headings = post.body.filter((block) => block.type === 'heading')
-  const shareUrl = `https://unlockedventures.com${post.href}`
+  const shareUrl = absoluteUrl(post.href)
   const metaParts = [post.publishedAt, post.readTime].filter(Boolean)
   const crumbTitle =
     post.title.length > 42 ? `${post.title.slice(0, 42).trimEnd()}…` : post.title

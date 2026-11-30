@@ -1,22 +1,13 @@
 import type { PayloadHandler } from 'payload'
+
 import { hasPermission } from '@/access/rbac'
+import { DASHBOARD_COLLECTION_SLUGS } from '@/admin/dashboard-collections'
 
 export const dashboardStatsHandler: PayloadHandler = async (req) => {
   if (!req.user) return Response.json({ message: 'Unauthorized' }, { status: 401 })
   try {
-    const collectionSlugs = [
-      'users',
-      'media',
-      'awards',
-      'news-posts',
-      'podcast-audio',
-      'podcast-channels',
-      'podcast-episodes',
-      'contact-messages',
-    ] as const
-
-    const readable: (typeof collectionSlugs)[number][] = []
-    for (const slug of collectionSlugs) {
+    const readable: (typeof DASHBOARD_COLLECTION_SLUGS)[number][] = []
+    for (const slug of DASHBOARD_COLLECTION_SLUGS) {
       if (await hasPermission(req, slug, 'read')) readable.push(slug)
     }
     const results = await Promise.all(

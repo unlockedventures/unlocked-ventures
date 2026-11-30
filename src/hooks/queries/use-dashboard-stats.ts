@@ -3,16 +3,9 @@
 import { useAuth } from '@payloadcms/ui'
 import { useQuery } from '@tanstack/react-query'
 
-export type DashboardStats = Partial<{
-  users: number
-  media: number
-  awards: number
-  'news-posts': number
-  'podcast-audio': number
-  'podcast-channels': number
-  'podcast-episodes': number
-  'contact-messages': number
-}>
+import type { DashboardCollectionSlug } from '@/admin/dashboard-collections'
+
+export type DashboardStats = Partial<Record<DashboardCollectionSlug, number>>
 
 async function fetchDashboardStats(): Promise<DashboardStats> {
   const response = await fetch('/api/dashboard/stats', {
