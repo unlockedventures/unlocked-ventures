@@ -15,7 +15,7 @@ When present locally:
 - `automation/DEPLOYMENT-GUIDE.md` — business narrative for **nginx upstream flips** (`:3000` ↔ `:3001`)
 - `automation/unlocked-venture-deployment.pdf` — technical desk reference (5 pages)
 
-Agents without that folder: root **`AGENTS.md`** § Production deploy → annotated `prod-yyyy.MM.n` + short message → **Deploy IONOS**. VPS database and media are reused, not wiped.
+Agents without that folder: root **`AGENTS.md`** § Production deploy. Compare `origin/main` with the latest `prod-*` tag first. Push the annotated `prod-yyyy.MM.n` tag only if existing database rows and media stay, then **Deploy IONOS** runs. VPS database and media are reused, not wiped.
 
 ## Private repository
 

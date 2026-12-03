@@ -36,8 +36,9 @@ Use `.env.example` for integration configuration; do not copy credentials into d
 - Do not invent tracker keys, team approvers, infrastructure, integration contracts or requirements.
 - Do not push, merge or deploy without user authorization. Phrases **deploy**,
   **prod deploy**, **deploy it**, **trigger deploy**, or **trigger deploy workflow**
-  authorize the annotated `prod-yyyy.MM.n` tag + push flow documented in root
-  AGENTS.md (§ Production deploy) and `automation/` deploy docs — not arbitrary merges.
+  authorize the root AGENTS.md check of `origin/main` against the latest `prod-*`
+  tag and, only if existing rows and media stay, the annotated `prod-yyyy.MM.n`
+  tag + push — not arbitrary merges.
 - Maintain feature records throughout implementation; keep other requested documentation in
   its requested location. Existing work records
   remain historical context, not permission to override current code or root instructions.
@@ -148,10 +149,11 @@ and § Deploy packaging boundary) and is **self-contained** — do not require
 gitignored `automation/` to trigger a release. Packaging belongs in Dockerfiles,
 `docker-compose*.yml`, and `.github/workflows` / `.github/scripts` only — not in
 `src/`. If the user says deploy / prod deploy / deploy it / trigger deploy /
-trigger deploy workflow: create the next annotated `prod-yyyy.MM.n` tag on `main`
-with a short `-m` message summarized from recent commits
-(`git log -5 --oneline` / since previous `prod-*`) and push that tag so
-**Deploy IONOS** runs. Do not treat a bare push of `main` as a deploy.
+trigger deploy workflow: compare `origin/main` with the latest `prod-*` tag
+first (root AGENTS.md). If that range would change existing database rows or
+media, stop. If it is clean, create the next annotated `prod-yyyy.MM.n` tag on
+`main` with a short `-m` from commits since the previous `prod-*` tag and push
+that tag so **Deploy IONOS** runs. Do not treat a bare push of `main` as a deploy.
 Canonical remote: `unlockedventures/unlocked-ventures` (BrainStation-23 copy retired).
 
 ## Verification and delivery

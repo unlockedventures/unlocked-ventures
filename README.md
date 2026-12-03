@@ -159,8 +159,9 @@ under gitignored `automation/` on some machines — they are **not** required to
 trigger a production release.
 
 Production release is an annotated tag `prod-yyyy.MM.n` from `main`. When an AI
-agent is asked to **deploy**, follow `AGENTS.md` § Production deploy (self-contained:
-next tag + short `-m` from recent commits + push tag only → **Deploy IONOS**).
+agent is asked to **deploy**, follow `AGENTS.md` § Production deploy: compare
+`origin/main` with the latest `prod-*` tag, and push the next tag only if existing
+database rows and media stay.
 
 ## Scripts
 

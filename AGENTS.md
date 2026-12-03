@@ -29,8 +29,9 @@ Payload CMS 3, PostgreSQL and Tailwind CSS. Read README.md for setup and command
 - Respect task-specific verification instructions. Report checks actually run,
   failures and unverified behavior; never claim unrun tests passed.
 - Do not push, merge or deploy unless the user authorizes it. Phrases that mean
-  **prod deploy** (see below) are that authorization for tagging and pushing the
-  release tag only — not for merging unrelated branches or force-pushing.
+  **prod deploy** (see below) authorize the remote-`main` check and, only when
+  that check is clean, tagging and pushing the release tag. They do not authorize
+  merging unrelated branches or force-pushing.
 
 ## Deploy packaging boundary
 
@@ -44,8 +45,11 @@ Keep **deployment / VPS / CI packaging** inside:
 Do **not** push deploy-only procedures, host networking, or VPS runbooks into
 `src/` feature work. Day-to-day coding uses `pnpm` (see `README.md`). Operator
 detail and AI deploy context live in gitignored `automation/`
-(`WHEN-VPS-READY.md`, `README.DOCKER.md`, `AGENTS.md`, PDF). When the VPS is
-ready, follow `automation/WHEN-VPS-READY.md` (includes scp backup upload).
+(`WHEN-VPS-READY.md`, `README.DOCKER.md`, `AGENTS.md`, PDF). Current local
+snapshot: `automation/2026-12-03-ai-context.md`. When the VPS is ready, follow
+`automation/WHEN-VPS-READY.md` for a dump **from** the VPS onto the laptop.
+Do not upload or import a backup onto the VPS unless the user explicitly
+asks for that specific load.
 Image boot helpers that Dockerfiles copy (`scripts/docker-app-entrypoint.mjs`,
 `scripts/ensure-*.sql`) count as packaging, not application product logic.
 
@@ -59,15 +63,50 @@ file alone — the gitignored `automation/` folder is optional operator/AI conte
 must **not** be required to cut or push a release tag.
 
 When the user asks to **deploy**, **prod deploy**, **deploy it**, **trigger deploy**,
-**trigger deploy workflow**, or equivalent, do **not** run `workflow_dispatch` by
-default and do **not** wait for a push to `main` alone. Production deploys are
+**trigger deploy workflow**, or equivalent, that authorizes the check below and,
+**only if it is clean**, the annotated tag push. Do **not** run `workflow_dispatch`
+by default and do **not** wait for a push to `main` alone. Production deploys are
 started only by pushing an annotated tag in the form `prod-yyyy.MM.n`.
 
-### What to do
+### Before the tag — compare remote `main`
+
+Do this on every deploy request, including when `automation/` is missing. Do not
+tag first.
+
+1. `git fetch origin --tags`.
+2. Compare **`origin/main`** with the latest `prod-*` tag (what is live versus what
+   would ship):
+
+```bash
+git fetch origin --tags
+PREV=$(git describe --tags --match 'prod-*' --abbrev=0 origin/main)
+git log --oneline "${PREV}..origin/main"
+git diff --stat "${PREV}...origin/main"
+```
+
+   Read the diff, not only the stat. Open migrations, `scripts/ensure-*.sql`,
+   `src/payload.config.ts` seeds/`onInit`, and any Dockerfile, compose, or
+   `.github/` change in that range.
+3. If local `main` is not the same commit as `origin/main`, say so. Tag
+   `origin/main` only. Do not tag uncommitted local edits.
+4. **Stop and do not tag** when the range would change existing live data:
+   - `DROP`, `TRUNCATE`, `DELETE`, or `UPDATE` of existing tables or rows
+   - `ALTER` that drops or rewrites existing columns
+   - a seed or backfill that overwrites editor content
+   - import, wipe, or replace of Postgres or media (`--wipe`, `down -v`,
+     restoring a `.tar.gz` onto the VPS)
+   - deploy packaging that removes the bind mounts
+   - SQL or a schema push whose effect on existing rows cannot be shown
+5. **Clean** means existing rows and media files stay. New empty tables
+   (`CREATE TABLE IF NOT EXISTS` only), code that reads current content, and UI
+   changes are clean. Tell the user that conclusion in a few sentences, naming
+   the commit range, then continue.
+
+### What to do after the range is clean
 
 1. Ensure work to ship is committed on the `main` branch (checkout/create commits
    there if the user already asked for that work on main).
-2. `git fetch origin --tags` and choose the next tag:
+2. Choose the next tag from the fetch above:
    - Pattern: `prod-YYYY.MM.N` (month zero-padded `01`–`12`; `N` starts at `1` each
      month and increments: `prod-2026.11.1`, `prod-2026.11.2`, …).
    - List existing: `git tag -l "prod-$(date -u +%Y.%m).*"` (use the user’s “today”
@@ -133,6 +172,8 @@ back to anonymous HTTPS if the repo is private.
 - Skip the annotated `-m` message.
 - Refuse or stall a deploy only because `automation/` is missing.
 - Wipe or replace VPS Postgres/media during a normal tag deploy.
+- Delete `automation/backups/*.tar.gz` or the live VPS Postgres/media directories.
+  Client and production data is crucial. A new dump does not replace an older one.
 
 ## AI tool onboarding
 
@@ -223,6 +264,32 @@ Prefer staging restore + replace/dedupe of globals/arrays, then sync parent
 edge body. `remote-compose-up.sh` now accepts wordmark/`<title>`/aria-label
 markers (`body_looks_like_site`) with `Accept-Encoding: identity`. Shipped via
 `prod-2026.11.20`. Unit: `aidlc/aidlc-docs/units/deploy-edge-health-probe/`.
+
+## Local safety archives (2026-12-03)
+
+Live CMS data is the VPS bind mounts. Local copies under gitignored
+`automation/backups/` are safety archives only. Never commit them. Never delete
+a `.tar.gz`. Never delete VPS Postgres or media.
+
+Future live dumps use Bangladesh time (`Asia/Dhaka`) and an English month
+abbreviation:
+
+`backup-of-db-and-media-at-yyyy-MMM-dd-bdt-hh:mm:ss.tar.gz`
+
+Example: `backup-of-db-and-media-at-2026-Dec-03-bdt-19:40:00.tar.gz` (latest
+live DB + media pull on 3 Dec 2026). Keep the older dated copies, including
+`develop-20261130-171032.tar.gz` and `unlocked-ventures-20261105-120601.tar.gz`.
+Do not load any of them onto the VPS without hard explicit permission.
+
+Adding new empty tables with additive `CREATE TABLE IF NOT EXISTS` does not
+rewrite existing rows. That work is not a reason to drop backups or replace the
+live database. Detail: `automation/2026-12-03-ai-context.md`.
+
+Production line checked 3 Dec 2026 after `git pull`: `origin/main` is `c18a1c1`
+(solution sidebar menus, merge of `a2f7aa0`). The latest tag is still
+`prod-2026.12.2` at `6079cd5`. That unreleased range adds empty tables
+`solution_sidebar` and `solution_sidebar_menus` only. Re-run the compare above
+before tagging. The next tag, when that check is clean, is `prod-2026.12.3`.
 
 ## Git contributor hygiene (2026-11-30)
 
