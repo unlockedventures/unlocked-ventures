@@ -21,7 +21,7 @@ import {
 
 type FieldProps = { path: string; field: { label?: unknown } }
 
-function useMenuCatalog() {
+export function useMenuCatalog() {
   const { config } = useConfig()
   const [items, setItems] = useState<MenuCatalog>([])
   const [loading, setLoading] = useState(true)

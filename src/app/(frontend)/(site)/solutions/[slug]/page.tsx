@@ -50,7 +50,7 @@ export default async function SolutionPage({ params }: PageProps) {
 
   const [solution] = await Promise.all([
     getSolution(slug),
-    prefetchSiteResources(queryClient, ['navigation']),
+    prefetchSiteResources(queryClient, ['navigation', 'solution-sidebar']),
   ])
 
   if (!solution) notFound()

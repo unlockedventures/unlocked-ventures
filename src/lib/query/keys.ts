@@ -24,6 +24,7 @@ export const siteKeys = {
   podcastPage: () => [...siteKeys.all, 'podcast-page'] as const,
   strategicGrowth: () => [...siteKeys.all, 'strategic-growth'] as const,
   solution: (slug: string) => [...siteKeys.all, 'solution', slug] as const,
+  solutionSidebar: () => [...siteKeys.all, 'solution-sidebar'] as const,
   errorContent: () => [...siteKeys.all, 'error-content'] as const,
 }
 
@@ -51,4 +52,5 @@ export type SiteResource =
   | 'podcast-listing'
   | 'podcast-page'
   | 'strategic-growth'
+  | 'solution-sidebar'
   | 'error-content'

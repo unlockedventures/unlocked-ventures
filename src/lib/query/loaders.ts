@@ -18,6 +18,7 @@ import { getPodcastListing } from '@/data/get-podcast-listing'
 import { getPodcastPage } from '@/data/get-podcast-page'
 import { getRecentPodcast } from '@/data/get-recent-podcast'
 import { getSite } from '@/data/get-site'
+import { getSolutionSidebar } from '@/data/get-solution-sidebar'
 import { getStrategicAdvisory } from '@/data/get-strategic-advisory'
 import { getStrategicGrowth } from '@/data/get-strategic-growth'
 import { getSuccessStories } from '@/data/get-success-stories'
@@ -51,6 +52,7 @@ export const siteLoaders: Record<SiteResource, Loader> = {
   'podcast-listing': getPodcastListing,
   'podcast-page': getPodcastPage,
   'strategic-growth': getStrategicGrowth,
+  'solution-sidebar': getSolutionSidebar,
   'error-content': getErrorContent,
 }
 
@@ -78,6 +80,7 @@ export const siteResourceKeys: Record<SiteResource, readonly unknown[]> = {
   'podcast-listing': siteKeys.podcastListing(),
   'podcast-page': siteKeys.podcastPage(),
   'strategic-growth': siteKeys.strategicGrowth(),
+  'solution-sidebar': siteKeys.solutionSidebar(),
   'error-content': siteKeys.errorContent(),
 }
 

@@ -62,6 +62,7 @@ import { StrategicGrowth } from './globals/StrategicGrowth'
 import { TrustedBy } from './globals/TrustedBy'
 import { StrategicAdvisory } from './globals/StrategicAdvisory'
 import { Site } from './globals/Site'
+import { SolutionSidebar } from './globals/SolutionSidebar'
 import { SuccessStories } from './globals/SuccessStories'
 import { dashboardStatsHandler } from './endpoints/dashboard-stats'
 import { homeMenuSourcesHandler } from './endpoints/home-menu-sources'
@@ -143,6 +144,7 @@ export default buildConfig({
     TrustedBy,
     Contact,
     Site,
+    SolutionSidebar,
   ].map(globalRBAC),
   onInit: async (payload) => {
     const seeds: { name: string; run: () => Promise<void> }[] = [
