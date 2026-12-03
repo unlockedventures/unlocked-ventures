@@ -130,6 +130,7 @@ export interface Config {
     'trusted-by': TrustedBy;
     contact: Contact;
     site: Site;
+    'solution-sidebar': SolutionSidebar;
   };
   globalsSelect: {
     about: AboutSelect<false> | AboutSelect<true>;
@@ -152,6 +153,7 @@ export interface Config {
     'trusted-by': TrustedBySelect<false> | TrustedBySelect<true>;
     contact: ContactSelect<false> | ContactSelect<true>;
     site: SiteSelect<false> | SiteSelect<true>;
+    'solution-sidebar': SolutionSidebarSelect<false> | SolutionSidebarSelect<true>;
   };
   locale: null;
   widgets: {
@@ -2472,6 +2474,23 @@ export interface Site {
   createdAt?: string | null;
 }
 /**
+ * Choose which Header menus appear in the left sidebar of solution pages, and drag to set their order. While this list is empty, menus that link to solution pages are shown.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "solution-sidebar".
+ */
+export interface SolutionSidebar {
+  id: number;
+  menus?:
+    | {
+        source: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "about_select".
  */
@@ -3164,6 +3183,21 @@ export interface SiteSelect<T extends boolean = true> {
   contactEmailSubject?: T;
   contactEmailBody?: T;
   contactEmailHtml?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "solution-sidebar_select".
+ */
+export interface SolutionSidebarSelect<T extends boolean = true> {
+  menus?:
+    | T
+    | {
+        source?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

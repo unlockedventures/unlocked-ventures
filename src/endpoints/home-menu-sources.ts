@@ -6,7 +6,9 @@ import { menuCatalog } from '@/lib/home-menu-source'
 /** Section editors need a narrow catalog, not additional Navigation privileges. */
 export const homeMenuSourcesHandler: PayloadHandler = async (req) => {
   const allowed = await Promise.all(
-    ['strategic-advisory', 'digital-engineering'].map((slug) => hasPermission(req, slug, 'read')),
+    ['strategic-advisory', 'digital-engineering', 'solution-sidebar'].map((slug) =>
+      hasPermission(req, slug, 'read'),
+    ),
   )
   if (!allowed.some(Boolean)) {
     return Response.json({ error: 'You cannot access home menu sources.' }, { status: 403 })
