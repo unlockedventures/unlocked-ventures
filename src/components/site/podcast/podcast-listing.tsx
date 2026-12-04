@@ -134,6 +134,7 @@ function ExploreCard({ episode }: { episode: PodcastListEpisode }) {
             src={episode.imageSrc}
             alt={episode.imageAlt}
             loading="lazy"
+            decoding="async"
             className="absolute inset-0 h-full w-full object-cover"
           />
         ) : (
@@ -496,6 +497,8 @@ export function PodcastListing({ copy }: { copy: PodcastListingCopy }) {
                   <img
                     src={hero.imageSrc}
                     alt={hero.imageAlt}
+                    decoding="async"
+                    fetchPriority="high"
                     className="absolute inset-0 h-full w-full object-cover"
                   />
                 ) : null}

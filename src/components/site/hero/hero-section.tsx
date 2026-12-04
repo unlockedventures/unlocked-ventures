@@ -25,9 +25,17 @@ function HeroMediaCollage({ media }: { media?: HeroMedia }) {
   return (
     <div className="relative aspect-[555/475] w-full lg:max-w-[460px] lg:min-w-0 lg:flex-1 min-[1440px]:absolute min-[1440px]:top-0 min-[1440px]:left-0 min-[1440px]:z-0 min-[1440px]:aspect-auto min-[1440px]:h-[715px] min-[1440px]:w-full! min-[1440px]:max-w-none! min-[1440px]:flex-none">
       {media?.primarySrc ? (
+        <link rel="preload" as="image" href={media.primarySrc} fetchPriority="high" />
+      ) : null}
+      {media?.secondarySrc ? (
+        <link rel="preload" as="image" href={media.secondarySrc} fetchPriority="high" />
+      ) : null}
+      {media?.primarySrc ? (
         <img
           src={media.primarySrc}
           alt=""
+          fetchPriority="high"
+          decoding="async"
           className="absolute top-0 left-0 h-auto w-[calc(100%*279/555)] grayscale transition-[filter] duration-300 ease-out hover:grayscale-0 min-[1440px]:top-[calc(100%*100/715)] min-[1440px]:left-[calc(100%*729/1440)] min-[1440px]:w-[calc(100%*279/1440)]"
         />
       ) : null}
@@ -35,6 +43,8 @@ function HeroMediaCollage({ media }: { media?: HeroMedia }) {
         <img
           src={media.secondarySrc}
           alt=""
+          fetchPriority="high"
+          decoding="async"
           className="absolute top-[calc(100%*238/475)] left-[calc(100%*208/555)] h-auto w-[calc(100%*347/555)] grayscale transition-[filter] duration-300 ease-out hover:grayscale-0 min-[1440px]:top-[calc(100%*338/715)] min-[1440px]:left-[calc(100%*937/1440)] min-[1440px]:w-[calc(100%*347/1440)]"
         />
       ) : null}
@@ -44,11 +54,19 @@ function HeroMediaCollage({ media }: { media?: HeroMedia }) {
           aria-label={media.badgeAlt || '30 years of experience'}
           className="absolute top-[calc(100%*196/475)] left-[calc(100%*175/555)] z-10 aspect-square w-[calc(100%*134/555)] min-[1440px]:top-[calc(100%*296/715)] min-[1440px]:left-[calc(100%*904/1440)] min-[1440px]:w-[calc(100%*134/1440)]"
         >
-          <img src={media.badgeSrc} alt="" className="experience-badge-ring block size-full" />
+          <img
+            src={media.badgeSrc}
+            alt=""
+            decoding="async"
+            fetchPriority="low"
+            className="experience-badge-ring block size-full"
+          />
           <img
             src={media.badgeSrc}
             alt=""
             aria-hidden="true"
+            decoding="async"
+            fetchPriority="low"
             className="experience-badge-core pointer-events-none absolute inset-0 size-full"
           />
         </div>
@@ -67,6 +85,8 @@ export function HeroSection({ title, rotatingWords, description, cta, media, cla
         <img
           src="/hero/hero-wave.svg"
           alt=""
+          decoding="async"
+          fetchPriority="low"
           className="pointer-events-none absolute top-0 -z-10 left-[calc(265/1440*100%)] h-auto w-[calc(1475/1440*100%)] max-w-none translate-y-[calc(21/993*100%)] select-none"
         />
       <div className="flex flex-col gap-10 px-4 py-12 sm:px-6 md:px-8 md:py-16 lg:flex-row lg:items-center lg:justify-between lg:gap-8 xl:px-14 min-[1440px]:block min-[1440px]:px-14! min-[1440px]:pt-[132px]! min-[1440px]:pb-[122px]!">
