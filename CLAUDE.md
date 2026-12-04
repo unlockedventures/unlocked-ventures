@@ -3,7 +3,7 @@
 @AGENTS.md
 
 Before making changes, read and follow the repository-root AGENTS.md, then
-README.md and aidlc/AGENTS.md. The root AGENTS.md is the canonical project working
+README.md and aidlc/AGENTS.md. Public image loading is AGENTS.md § Public image loading. The root AGENTS.md is the canonical project working
 agreement; keep shared policy there rather than copying it into tool-specific files.
 
 For each new feature, follow its Feature records section: create or reuse

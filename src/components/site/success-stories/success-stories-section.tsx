@@ -79,6 +79,8 @@ function FeaturedStory({ story }: { story: SuccessStory }) {
           <img
             src={story.imageSrc}
             alt=""
+            decoding="async"
+            loading="lazy"
             className="absolute inset-0 h-full w-full object-cover object-top grayscale"
           />
           <div
@@ -121,6 +123,8 @@ function StoryCard({ story }: { story: SuccessStory }) {
         <img
           src={story.imageSrc}
           alt=""
+          decoding="async"
+          loading="lazy"
           className="absolute top-0 left-0 h-[72%] w-full object-cover object-top grayscale min-[1440px]:top-[-40px] min-[1440px]:h-[377px] min-[1440px]:w-full"
         />
       ) : null}

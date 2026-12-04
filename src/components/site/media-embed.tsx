@@ -54,7 +54,7 @@ export function MediaEmbed({
   } else if (kind === 'image' || kind === 'unknown') {
     media = (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={safeUrl} alt={caption || ''} className="h-auto w-full" loading="lazy" />
+      <img src={safeUrl} alt={caption || ''} className="h-auto w-full" loading="lazy" decoding="async" />
     )
   }
 

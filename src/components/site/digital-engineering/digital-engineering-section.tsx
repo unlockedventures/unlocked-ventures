@@ -63,6 +63,8 @@ function EngineeringGroupCard({ group }: { group: EngineeringGroup }) {
           alt=""
           width={group.iconWidth}
           height={group.iconHeight}
+          decoding="async"
+          loading="lazy"
           className="block h-auto w-[4.5rem] max-w-full shrink-0 self-start object-contain sm:w-20 lg:w-[90px]"
         />
       ) : null}

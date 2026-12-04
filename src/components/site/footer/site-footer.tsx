@@ -51,6 +51,9 @@ export function SiteFooter({
       <img
         src="/footer/Footer%20wave.svg"
         alt=""
+        decoding="async"
+        loading="lazy"
+        fetchPriority="low"
         className="pointer-events-none absolute top-[clamp(1.5rem,6.18vw,89px)] left-0 h-[min(calc(100%-clamp(1.5rem,6.18vw,89px)),calc(100vw*361/1440))] w-full object-cover object-top select-none"
       />
       <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col px-4 pt-12 pb-8 sm:px-6 md:px-8 md:pt-16 lg:pt-16 xl:min-h-[488px] xl:px-14 xl:pt-20 xl:pb-8">

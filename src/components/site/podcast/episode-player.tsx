@@ -346,7 +346,13 @@ export function EpisodePlayer({
           onRateChange={() => setPlaybackRate(mediaRef.current?.playbackRate ?? 1)}
         />
       ) : imageSrc ? (
-        <img src={imageSrc} alt={imageAlt} className="aspect-[16/9] w-full object-cover" />
+        <img
+          src={imageSrc}
+          alt={imageAlt}
+          decoding="async"
+          fetchPriority="high"
+          className="aspect-[16/9] w-full object-cover"
+        />
       ) : (
         <div className="aspect-[16/9] w-full bg-[#E4E6EA]" aria-hidden="true" />
       )}

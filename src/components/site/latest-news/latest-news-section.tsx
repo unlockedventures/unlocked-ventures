@@ -78,6 +78,7 @@ function NewsCard({
           <img
             src={post.imageSrc}
             alt={post.imageAlt ?? ''}
+            decoding="async"
             className="h-full max-h-full w-auto max-w-[min(100%,180px)] object-contain sm:max-w-[min(100%,200px)]"
           />
         ) : null}

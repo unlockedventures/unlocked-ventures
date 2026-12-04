@@ -56,6 +56,7 @@ export function InsightArticle({
                 <img
                   src={post.authorImageSrc}
                   alt=""
+                  decoding="async"
                   className="size-10 shrink-0 rounded-full object-cover"
                 />
               ) : post.authorName ? (
@@ -89,6 +90,8 @@ export function InsightArticle({
             <img
               src={post.imageSrc}
               alt={post.imageAlt}
+              decoding="async"
+              fetchPriority="high"
               className="h-auto w-full max-w-[280px] object-contain sm:max-w-[360px] md:max-w-[420px]"
             />
           </div>
@@ -155,7 +158,13 @@ export function InsightArticle({
               if (block.type === 'image') {
                 return (
                   <figure key={`img-${index}`} className="w-full overflow-hidden bg-[#F3F4F9]">
-                    <img src={block.src} alt={block.alt} className="h-auto w-full object-cover" />
+                    <img
+                      src={block.src}
+                      alt={block.alt}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-auto w-full object-cover"
+                    />
                   </figure>
                 )
               }
