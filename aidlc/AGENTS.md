@@ -153,7 +153,9 @@ trigger deploy workflow: compare `origin/main` with the latest `prod-*` tag
 first (root AGENTS.md). If that range would change existing database rows or
 media, stop. If it is clean, create the next annotated `prod-yyyy.MM.n` tag on
 `main` with a short `-m` from commits since the previous `prod-*` tag and push
-that tag so **Deploy IONOS** runs. Do not treat a bare push of `main` as a deploy.
+that tag so **Deploy IONOS** runs. Gitleaks runs only inside that workflow.
+Do not treat a bare push of `main` as a deploy. Do not copy an old tag number
+from a note. Compute the next `prod-*` tag from `git fetch` and `git tag`.
 Canonical remote: `unlockedventures/unlocked-ventures` (BrainStation-23 copy retired).
 
 ## Verification and delivery

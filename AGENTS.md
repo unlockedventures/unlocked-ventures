@@ -43,12 +43,11 @@ Keep **deployment / VPS / CI packaging** inside:
 - `.github/workflows/*` and `.github/scripts/*` (Actions + remote deploy helpers)
 
 Do **not** push deploy-only procedures, host networking, or VPS runbooks into
-`src/` feature work. Day-to-day coding uses `pnpm` (see `README.md`). Operator
-detail and AI deploy context live in gitignored `automation/`
-(`WHEN-VPS-READY.md`, `README.DOCKER.md`, `AGENTS.md`, PDF). Current local
-snapshot: `automation/2026-12-04-ai-context.md`. When the VPS is ready, follow
-`automation/WHEN-VPS-READY.md` for a dump **from** the VPS onto the laptop.
-Do not upload or import a backup onto the VPS unless the user explicitly
+`src/` feature work. Day-to-day coding uses `pnpm` (see `README.md`). Shared
+AI context is this file. The gitignored `automation/` directory is local
+operator material on one machine (notes, backups, PDFs). Other developers do
+not receive it when they fetch. Do not require it to understand or trigger a
+deploy. Do not upload or import a backup onto the VPS unless the user explicitly
 asks for that specific load.
 Image boot helpers that Dockerfiles copy (`scripts/docker-app-entrypoint.mjs`,
 `scripts/ensure-*.sql`) count as packaging, not application product logic.
@@ -172,6 +171,8 @@ back to anonymous HTTPS if the repo is private.
 ### Do not
 
 - Deploy by pushing the `main` branch alone (that does not trigger deploy).
+- Expect Gitleaks on a push or a pull request. It runs only inside **Deploy IONOS**,
+  before that workflow contacts the VPS.
 - Invent tags outside `prod-yyyy.MM.n`.
 - Tag commits that are not on `main`.
 - Skip the annotated `-m` message.
@@ -231,8 +232,9 @@ is requested or included in the task scope.
 - `src/payload-types.ts`, `src/app/(payload)/admin/importMap.js`: generated output.
 - Deploy packaging: Dockerfiles, `docker-compose*.yml`, `.github/workflows`,
   `.github/scripts` (see § Deploy packaging boundary).
-- `automation/` (gitignored): **all** deploy docs + AI deploy context
-  (`README.DOCKER.md`, `AGENTS.md`, backups, PDF). Read before Compose/Actions edits.
+- `automation/` (gitignored, absent from a fresh clone): local operator notes,
+  backups, and PDFs. Shared AI context is this file and the tool entry points
+  under § AI tool onboarding.
 
 ## Header menu inheritance
 
@@ -259,8 +261,7 @@ post-live rows (contact messages, newer media). A naive full-dump
 `INSERT … ON CONFLICT DO NOTHING` **duplicates** Payload array rows (old vs
 develop string IDs) and breaks header/footer/home — do not repeat that pattern.
 Prefer staging restore + replace/dedupe of globals/arrays, then sync parent
-`id = 1` fields and homepage `menu_source`. Detail lives in gitignored
-`automation/2026-11-30-ai-context.md`. Normal `prod-*` deploys still must
+`id = 1` fields and homepage `menu_source`. Normal `prod-*` deploys still must
 **reuse** bind-mounted Postgres/media (never wipe).
 
 ## Public image loading (2026-12-04)
@@ -306,16 +307,26 @@ Do not load any of them onto the VPS without hard explicit permission.
 
 Adding new empty tables with additive `CREATE TABLE IF NOT EXISTS` does not
 rewrite existing rows. That work is not a reason to drop backups or replace the
-live database. Detail: `automation/2026-12-03-ai-context.md`.
+live database.
 
-Production line checked 3 Dec 2026 after `git pull`: `origin/main` is `c18a1c1`
-(solution sidebar menus, merge of `a2f7aa0`). The latest tag is still
-`prod-2026.12.2` at `6079cd5`. That unreleased range adds empty tables
-`solution_sidebar` and `solution_sidebar_menus` only. Re-run the compare above
-before tagging. The next tag, when that check is clean, is `prod-2026.12.3`.
+## Production line (7 Dec 2026)
+
+Last successful production tag: **`prod-2026.12.5`** at `d2a0719`. Deploy IONOS
+run 47821501418 succeeded. That release serves public images from disk and
+retries a failed image load, and the homepage health probe greps a file instead
+of piping the body into `grep`. `prod-2026.12.4` failed that probe and rolled
+back. It is not the live release.
+
+`main` also contains `74709c5`: Gitleaks runs only when Deploy IONOS calls it.
+A push to `main` does not deploy and does not start Gitleaks. The homepage
+health probe workflow still runs on pull requests and on `main`.
+
+Do not copy a tag number or commit from this section into a new release. Fetch
+and compare `origin/main` with the latest `prod-*` tag. After `prod-2026.12.5`,
+the next December tag is `prod-2026.12.6` only when `git tag -l 'prod-2026.12.*'`
+shows no higher `N`.
 
 ## Git contributor hygiene (2026-11-30)
 
 `main` was history-rewritten to drop tooling `Co-authored-by` trailers and squash
 the operator tip into three commits (same tree). Do not re-add those trailers.
-Detail: gitignored `automation/2026-11-30-ai-context.md`.
