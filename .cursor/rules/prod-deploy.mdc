@@ -12,6 +12,8 @@ check is clean.
 
 Follow the **Production deploy (AI agents)** section in repository-root `AGENTS.md`
 (canonical and **self-contained** — do not require gitignored `automation/`).
+That section is in the repository. Any developer on a fresh clone can use these
+phrases. Do not look for a local-only AI snapshot before tagging.
 
 Summary:
 

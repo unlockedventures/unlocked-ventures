@@ -62,11 +62,16 @@ This section is **self-contained**. Agents can trigger a production deploy from 
 file alone — the gitignored `automation/` folder is optional operator/AI context and
 must **not** be required to cut or push a release tag.
 
-When the user asks to **deploy**, **prod deploy**, **deploy it**, **trigger deploy**,
-**trigger deploy workflow**, or equivalent, that authorizes the check below and,
-**only if it is clean**, the annotated tag push. Do **not** run `workflow_dispatch`
-by default and do **not** wait for a push to `main` alone. Production deploys are
-started only by pushing an annotated tag in the form `prod-yyyy.MM.n`.
+Any developer with push access to this repository can start that deploy by telling
+their AI **deploy**, **prod deploy**, **deploy it**, **trigger deploy**, or
+**trigger deploy workflow**. This section is the shared contract. It is in git, so a
+fresh clone is enough. Do not require the gitignored `automation/` folder, a local
+snapshot, or a special machine.
+
+Those phrases authorize the check below and, **only if it is clean**, the annotated
+tag push. Do **not** run `workflow_dispatch` by default and do **not** wait for a
+push to `main` alone. Production deploys are started only by pushing an annotated
+tag in the form `prod-yyyy.MM.n`.
 
 ### Before the tag — compare remote `main`
 
@@ -275,9 +280,13 @@ A failed media image is retried by the head script in
 ## Deploy edge health (2026-11-30)
 
 `prod-2026.11.19` false-failed on a brittle `Unlocked Ventures` literal in the
-edge body. `remote-compose-up.sh` now accepts wordmark/`<title>`/aria-label
-markers (`body_looks_like_site`) with `Accept-Encoding: identity`. Shipped via
-`prod-2026.11.20`. Unit: `aidlc/aidlc-docs/units/deploy-edge-health-probe/`.
+edge body. `prod-2026.12.4` false-failed again: `pipefail` plus `grep -q` on a
+piped homepage body returns SIGPIPE 141 even when the brand text is present.
+The probe lives in `.github/scripts/site-health.sh` and greps a file. Do not
+pipe a response body into grep in `remote-compose-up.sh` or `site-health.sh`.
+`bash .github/scripts/test-site-health.sh` must pass before a deploy contacts
+the VPS. It also runs on pull requests and on `main`. Unit:
+`aidlc/aidlc-docs/units/deploy-edge-health-probe/`.
 
 ## Local safety archives (2026-12-03)
 
