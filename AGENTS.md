@@ -46,7 +46,7 @@ Do **not** push deploy-only procedures, host networking, or VPS runbooks into
 `src/` feature work. Day-to-day coding uses `pnpm` (see `README.md`). Operator
 detail and AI deploy context live in gitignored `automation/`
 (`WHEN-VPS-READY.md`, `README.DOCKER.md`, `AGENTS.md`, PDF). Current local
-snapshot: `automation/2026-12-03-ai-context.md`. When the VPS is ready, follow
+snapshot: `automation/2026-12-04-ai-context.md`. When the VPS is ready, follow
 `automation/WHEN-VPS-READY.md` for a dump **from** the VPS onto the laptop.
 Do not upload or import a backup onto the VPS unless the user explicitly
 asks for that specific load.
@@ -257,6 +257,20 @@ Prefer staging restore + replace/dedupe of globals/arrays, then sync parent
 `id = 1` fields and homepage `menu_source`. Detail lives in gitignored
 `automation/2026-11-30-ai-context.md`. Normal `prod-*` deploys still must
 **reuse** bind-mounted Postgres/media (never wipe).
+
+## Public image loading (2026-12-04)
+
+Homepage images are `/api/media/file/<filename>` on the Payload media disk
+(`UV_MEDIA_DIR`). Do not put those URLs back on `limit_req zone=uv_general`
+(10r/s, burst 20). `ensure-nginx-zero-downtime.sh` serves one path segment from
+disk, allows 10000r/s on `uv_media`, and falls back to the app on 403/404.
+Files stay mode 700; only the nginx user gets read via ACL. nginx 1.24 uses
+`listen … http2`, not `http2 on`. Admin and login limits stay as they are.
+Unit: `aidlc/aidlc-docs/units/nginx-media-request-rate/`.
+
+A failed media image is retried by the head script in
+`src/components/site/media-load-recovery.tsx`. Do not mark an image loaded from
+`onError`. Do not set `loading="lazy"` on images inside a horizontal scroller.
 
 ## Deploy edge health (2026-11-30)
 

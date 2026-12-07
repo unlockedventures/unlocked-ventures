@@ -46,6 +46,9 @@ export function AwardsSection({
                   alt={award.name}
                   width={award.width}
                   height={award.height}
+                  decoding="async"
+                  loading="lazy"
+                  fetchPriority="low"
                   className="h-auto w-auto max-h-[97px] max-w-full object-contain grayscale transition-[filter] duration-300 ease-out group-hover:grayscale-0"
                   style={{ width: award.width }}
                 />

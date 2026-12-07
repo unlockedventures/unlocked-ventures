@@ -47,8 +47,8 @@ function PodcastCard({ episode }: { episode: PodcastEpisode }) {
               ref={imageRef}
               src={episode.imageSrc}
               alt={episode.imageAlt ?? ''}
+              decoding="async"
               onLoad={() => setImageReady(true)}
-              onError={() => setImageReady(true)}
               className={cn(
                 'absolute inset-0 h-full w-full object-cover object-top',
                 imageReady ? 'opacity-100' : 'opacity-0',

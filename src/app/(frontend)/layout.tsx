@@ -3,6 +3,7 @@ import React from 'react'
 import { dmSans, helveticaNeueLtPro, inter } from './fonts'
 import './globals.css'
 import { AppProviders } from '@/components/providers/app-providers'
+import { MediaLoadRecovery } from '@/components/site/media-load-recovery'
 import { getSite } from '@/data/get-site'
 import { buildPageMetadata } from '@/lib/seo'
 import { getSiteURL } from '@/lib/site-url'
@@ -40,6 +41,9 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
       lang="en"
       className={`${helveticaNeueLtPro.variable} ${dmSans.variable} ${inter.variable}`}
     >
+      <head>
+        <MediaLoadRecovery />
+      </head>
       <body>
         <AppProviders>{children}</AppProviders>
       </body>
