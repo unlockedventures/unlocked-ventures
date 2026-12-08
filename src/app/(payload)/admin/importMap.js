@@ -48,6 +48,7 @@ import { HomeMenuGroupField as HomeMenuGroupField_7dcb0d78fe43d7f3d75304a0c517a5
 import { HomeMenuPresentationField as HomeMenuPresentationField_7dcb0d78fe43d7f3d75304a0c517a579 } from '@/components/admin/home-menu-source-field'
 import { RelatedItemsField as RelatedItemsField_a7098b4589ca4a6f4f719f7d06b509fe } from '@/components/admin/related-items-field'
 import { ContactEmailPreviewField as ContactEmailPreviewField_62446f45008242da925e59025d902cc8 } from '@/components/admin/contact-email-preview-field'
+import { MenuParentSelectField as MenuParentSelectField_b80dddf3310efbc53b4e9e886bd97712 } from '@/components/admin/menu-parent-select-field'
 import { AdminNav as AdminNav_f919f0c6105891138159f6f666f5060d } from '@/components/admin/admin-nav'
 import { AdminHydrationProvider as AdminHydrationProvider_d428e8b895a8c31f197cf4d645f25b8f } from '@/components/admin/admin-hydration-provider'
 import { AdminHome as AdminHome_8366f70fd7e96f92063886100d2dc824 } from '@/components/admin/admin-home'
@@ -106,6 +107,7 @@ export const importMap = {
   "@/components/admin/home-menu-source-field#HomeMenuPresentationField": HomeMenuPresentationField_7dcb0d78fe43d7f3d75304a0c517a579,
   "@/components/admin/related-items-field#RelatedItemsField": RelatedItemsField_a7098b4589ca4a6f4f719f7d06b509fe,
   "@/components/admin/contact-email-preview-field#ContactEmailPreviewField": ContactEmailPreviewField_62446f45008242da925e59025d902cc8,
+  "@/components/admin/menu-parent-select-field#MenuParentSelectField": MenuParentSelectField_b80dddf3310efbc53b4e9e886bd97712,
   "@/components/admin/admin-nav#AdminNav": AdminNav_f919f0c6105891138159f6f666f5060d,
   "@/components/admin/admin-hydration-provider#AdminHydrationProvider": AdminHydrationProvider_d428e8b895a8c31f197cf4d645f25b8f,
   "@/components/admin/admin-home#AdminHome": AdminHome_8366f70fd7e96f92063886100d2dc824,

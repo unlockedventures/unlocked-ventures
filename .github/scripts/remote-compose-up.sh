@@ -29,6 +29,8 @@ ionos_ssh "$remote" \
   "export APP_PATH=$(printf '%q' "$IONOS_APP_PATH"); export RELEASE_TAG=$(printf '%q' "$release_tag"); bash -s" <<'REMOTE'
 set -euo pipefail
 cd "$APP_PATH"
+# shellcheck source=site-health.sh
+source ./.github/scripts/site-health.sh
 
 command -v docker >/dev/null
 docker compose version >/dev/null
@@ -58,31 +60,10 @@ point_nginx_at_production() {
   bash ./.github/scripts/nginx-uv-upstream-switch.sh 3000 >/dev/null 2>&1 || true
 }
 
-# True when the homepage HTML looks like Unlocked Ventures (not a bare 200 / blank box).
-# Homepage brand is often SVG/wordmark + <title>/aria-label — do not require one exact phrase.
-body_looks_like_site() {
-  local body="$1"
-  [[ -n "$body" ]] || return 1
-  # Reject obvious Next/Postgres failure pages even if they somehow include a brand asset path.
-  if printf '%s' "$body" | grep -Eq 'relation "[^"]+" does not exist|Failed query:'; then
-    return 1
-  fi
-  if printf '%s' "$body" | grep -Fq 'Unlocked Ventures'; then
-    return 0
-  fi
-  if printf '%s' "$body" | grep -Eiq 'unlocked[[:space:]]+ventures|<title>[^<]*unlocked|aria-label="[^"]*unlocked'; then
-    return 0
-  fi
-  if printf '%s' "$body" | grep -Eq '/brand/unlocked-ventures-wordmark|/brand/brand-logo'; then
-    return 0
-  fi
-  return 1
-}
-
 # Hit the public edge (nginx → current upstream), not the Docker port directly.
 wait_edge_http_ok() {
   local tries="${1:-60}"
-  local i body code
+  local i code
   for ((i = 1; i <= tries; i++)); do
     # Use --resolve so SNI + Host match the apex cert/vhost (bare https://127.0.0.1/ is brittle).
     # Force identity encoding so brand greps never run against a gzip byte stream.
@@ -92,24 +73,23 @@ wait_edge_http_ok() {
       -H 'Accept-Encoding: identity' \
       https://unlockedventures.com/ 2>/dev/null || echo 000)"
     if [[ "$code" == "200" ]]; then
-      body="$(cat /tmp/uv-edge-body 2>/dev/null || true)"
-      if body_looks_like_site "$body"; then
+      if body_looks_like_site /tmp/uv-edge-body; then
         echo "healthy: nginx edge → site brand markers (try ${i})"
-        rm -f /tmp/uv-edge-body
+        rm -f /tmp/uv-edge-body /tmp/uv-edge-body-http
         return 0
       fi
-      echo "edge try ${i}: HTTP 200 but site brand markers missing (body $(wc -c </tmp/uv-edge-body) bytes)"
+      echo "edge try ${i}: HTTP 200 but not the site ($(wc -c </tmp/uv-edge-body | tr -d '[:space:]') bytes, ${SITE_HEALTH_REASON:-unknown})"
     else
       echo "edge try ${i}: HTTPS code=${code}"
     fi
     # HTTP fallback (follows no redirect — only useful if the vhost serves HTTP content).
-    body="$(curl -fsS --max-time 8 \
+    if curl -fsS --max-time 8 -o /tmp/uv-edge-body-http \
       -H 'Host: unlockedventures.com' \
       -H 'Accept-Encoding: identity' \
-      http://127.0.0.1/ 2>/dev/null || true)"
-    if body_looks_like_site "$body"; then
+      http://127.0.0.1/ 2>/dev/null \
+      && body_looks_like_site /tmp/uv-edge-body-http; then
       echo "healthy: nginx edge (http) → site brand markers (try ${i})"
-      rm -f /tmp/uv-edge-body
+      rm -f /tmp/uv-edge-body /tmp/uv-edge-body-http
       return 0
     fi
     sleep 1
@@ -117,7 +97,7 @@ wait_edge_http_ok() {
   echo "edge health last body (first 400 bytes):" >&2
   head -c 400 /tmp/uv-edge-body >&2 || true
   echo >&2
-  rm -f /tmp/uv-edge-body
+  rm -f /tmp/uv-edge-body /tmp/uv-edge-body-http
   return 1
 }
 
@@ -202,18 +182,23 @@ require_cms_schema() {
 wait_http_ok() {
   local url="$1"
   local tries="${2:-90}"
-  local i body
+  local i body_file
+  body_file="$(mktemp)"
   for ((i = 1; i <= tries; i++)); do
-    body="$(curl -fsS --max-time 8 -H 'Accept-Encoding: identity' "$url" 2>/dev/null)" || {
-      sleep 2
-      continue
-    }
-    if body_looks_like_site "$body"; then
-      echo "healthy: ${url}"
+    if curl -fsS --max-time 8 -H 'Accept-Encoding: identity' -o "$body_file" "$url" 2>/dev/null \
+      && body_looks_like_site "$body_file"; then
+      echo "healthy: ${url} (try ${i})"
+      rm -f "$body_file"
       return 0
+    fi
+    if [[ -s "$body_file" ]]; then
+      echo "app try ${i}: HTTP response is not the site ($(wc -c <"$body_file" | tr -d '[:space:]') bytes, ${SITE_HEALTH_REASON:-unknown}) — ${url}"
+    else
+      echo "app try ${i}: no response — ${url}"
     fi
     sleep 2
   done
+  rm -f "$body_file"
   return 1
 }
 
@@ -533,7 +518,7 @@ else
   fi
 
   set +e
-  wait_http_ok "http://127.0.0.1:3000/" 60
+  wait_http_ok "http://127.0.0.1:3000/" 90
   prod_rc=$?
   set -e
   if [[ "$prod_rc" -ne 0 ]]; then
@@ -569,64 +554,75 @@ else
 
   # SEO smoke on the public edge (nginx) and directly on the new app.
   # Edge must show apex robots (snippet and/or Next). Direct :3000 verifies the image bake.
+  # Responses are files. Do not pipe them into grep (same SIGPIPE failure as the homepage probe).
   echo "smoke: robots.txt / sitemap.xml must use https://unlockedventures.com"
-  robots_edge="$(
-    curl -ksS --max-time 10 -H 'Host: unlockedventures.com' https://127.0.0.1/robots.txt 2>/dev/null \
-      || curl -fsS --max-time 10 -H 'Host: unlockedventures.com' http://127.0.0.1/robots.txt \
-      || true
-  )"
-  robots="$(
-    curl -fsS --max-time 10 \
-      -H 'Host: unlockedventures.com' \
-      -H 'X-Forwarded-Host: unlockedventures.com' \
-      -H 'X-Forwarded-Proto: https' \
-      http://127.0.0.1:3000/robots.txt || true
-  )"
-  sitemap="$(
-    curl -fsS --max-time 10 \
-      -H 'Host: unlockedventures.com' \
-      -H 'X-Forwarded-Host: unlockedventures.com' \
-      -H 'X-Forwarded-Proto: https' \
-      http://127.0.0.1:3000/sitemap.xml || true
-  )"
+  seo_dir="$(mktemp -d)"
+  curl -ksS --max-time 10 -o "${seo_dir}/robots-edge" \
+    -H 'Host: unlockedventures.com' https://127.0.0.1/robots.txt 2>/dev/null \
+    || curl -fsS --max-time 10 -o "${seo_dir}/robots-edge" \
+      -H 'Host: unlockedventures.com' http://127.0.0.1/robots.txt \
+    || : >"${seo_dir}/robots-edge"
+  curl -fsS --max-time 10 -o "${seo_dir}/robots" \
+    -H 'Host: unlockedventures.com' \
+    -H 'X-Forwarded-Host: unlockedventures.com' \
+    -H 'X-Forwarded-Proto: https' \
+    http://127.0.0.1:3000/robots.txt || : >"${seo_dir}/robots"
+  curl -fsS --max-time 10 -o "${seo_dir}/sitemap" \
+    -H 'Host: unlockedventures.com' \
+    -H 'X-Forwarded-Host: unlockedventures.com' \
+    -H 'X-Forwarded-Proto: https' \
+    http://127.0.0.1:3000/sitemap.xml || : >"${seo_dir}/sitemap"
+  cat "${seo_dir}/robots-edge" "${seo_dir}/robots" "${seo_dir}/sitemap" >"${seo_dir}/seo-combined"
   echo "smoke: edge robots full:"
-  printf '%s\n' "$robots_edge" | sed -n '1,20p'
+  sed -n '1,20p' "${seo_dir}/robots-edge"
   echo "smoke: app robots full:"
-  printf '%s\n' "$robots" | sed -n '1,20p'
-  if printf '%s\n%s\n%s' "$robots_edge" "$robots" "$sitemap" | grep -Eq '127\.0\.0\.1|localhost'; then
+  sed -n '1,20p' "${seo_dir}/robots"
+  if file_has_ere "${seo_dir}/seo-combined" '127\.0\.0\.1|localhost'; then
     echo "smoke: matching lines:" >&2
-    printf '%s\n%s\n%s' "$robots_edge" "$robots" "$sitemap" | grep -E '127\.0\.0\.1|localhost' | head -n 20 >&2 || true
+    grep -aE '127\.0\.0\.1|localhost' "${seo_dir}/seo-combined" | head -n 20 >&2 || true
+    rm -rf "$seo_dir"
     fail_deploy "SEO smoke failed: robots/sitemap still contain loopback/localhost"
   fi
-  if ! printf '%s' "$robots_edge" | grep -Fq 'https://unlockedventures.com'; then
+  if ! file_has_fixed "${seo_dir}/robots-edge" 'https://unlockedventures.com'; then
+    rm -rf "$seo_dir"
     fail_deploy "SEO smoke failed: edge robots.txt missing https://unlockedventures.com"
   fi
-  if ! printf '%s' "$robots" | grep -Fq 'https://unlockedventures.com'; then
+  if ! file_has_fixed "${seo_dir}/robots" 'https://unlockedventures.com'; then
+    rm -rf "$seo_dir"
     fail_deploy "SEO smoke failed: app robots.txt missing https://unlockedventures.com"
   fi
-  if printf '%s\n%s' "$robots_edge" "$robots" | grep -Eq '^[[:space:]]*Host:'; then
+  if file_has_ere "${seo_dir}/robots-edge" '^[[:space:]]*Host:' \
+    || file_has_ere "${seo_dir}/robots" '^[[:space:]]*Host:'; then
+    rm -rf "$seo_dir"
     fail_deploy "SEO smoke failed: robots.txt still emits Host: (unrecognized by Google/Bing)"
   fi
-  if ! printf '%s' "$robots_edge" | grep -Fq 'Sitemap: https://unlockedventures.com/sitemap.xml'; then
+  if ! file_has_fixed "${seo_dir}/robots-edge" 'Sitemap: https://unlockedventures.com/sitemap.xml'; then
+    rm -rf "$seo_dir"
     fail_deploy "SEO smoke failed: edge robots.txt missing apex Sitemap line"
   fi
-  if ! printf '%s' "$sitemap" | grep -Fq '<loc>https://unlockedventures.com'; then
+  if ! file_has_fixed "${seo_dir}/sitemap" '<loc>https://unlockedventures.com'; then
+    rm -rf "$seo_dir"
     fail_deploy "SEO smoke failed: sitemap.xml missing apex <loc> URLs"
   fi
-  if printf '%s' "$sitemap" | grep -Eqi '<loc>[^<]*(test|demo)[^<]*</loc>'; then
+  if file_has_ere_i "${seo_dir}/sitemap" '<loc>[^<]*(test|demo)[^<]*</loc>'; then
+    rm -rf "$seo_dir"
     fail_deploy "SEO smoke failed: sitemap.xml still lists test/demo podcast URLs"
   fi
+  rm -rf "$seo_dir"
   echo "smoke: SEO origin ok"
   # Confirm nginx version string is not leaked (Server: nginx without /x.y is OK).
-  server_hdr="$(
-    curl -ksSI --max-time 8 --resolve unlockedventures.com:443:127.0.0.1 \
-      -H 'Host: unlockedventures.com' https://unlockedventures.com/ 2>/dev/null \
-      | tr -d '\r' | grep -i '^server:' | head -n1 || true
-  )"
+  headers_file="$(mktemp)"
+  curl -ksSI --max-time 8 -o /dev/null -D "$headers_file" \
+    --resolve unlockedventures.com:443:127.0.0.1 \
+    -H 'Host: unlockedventures.com' https://unlockedventures.com/ 2>/dev/null || true
+  tr -d '\r' <"$headers_file" >"${headers_file}.lf"
+  server_hdr="$(grep -i '^server:' "${headers_file}.lf" | head -n1 || true)"
   echo "smoke: ${server_hdr:-server header absent}"
-  if printf '%s' "$server_hdr" | grep -Eqi 'nginx/[0-9]'; then
+  if file_has_ere_i "${headers_file}.lf" '^server:.*nginx/[0-9]'; then
+    rm -f "$headers_file" "${headers_file}.lf"
     fail_deploy "SEO smoke failed: nginx version still exposed in Server header (${server_hdr})"
   fi
+  rm -f "$headers_file" "${headers_file}.lf"
 
 
   cleanup_candidate

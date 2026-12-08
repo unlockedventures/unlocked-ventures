@@ -10,6 +10,7 @@ Project: Unlocked Ventures
 | 2026-11-19 | Claude Code     | change       | Seed applies starter metadata once (empty excerpt) and otherwise fills empty fields only; unknown slugs untouched; reads all episodes                   | `src/data/seed-podcast-listing.ts`                           |
 | 2026-11-19 | Claude Code     | change       | Added idempotent repair script for `ui-scroll-demo-*` episodes; category left to the existing channel-sync hook                                        | `scripts/repair-podcast-scroll-sample-channels.mts`          |
 | 2026-11-19 | Claude Code     | verification | Repair run against local Docker DB, restart, SQL checks                                                                                                 | Details below                                                |
+| 2026-12-07 |                 | change       | `ensurePodcastChannel` reuses an existing slug instead of creating a second channel. It does not update the saved title or other channel fields. `prod-2026.12.4` logged `Seed failed: recent-podcast` with `podcast_channels.slug` unique. | `src/data/ensure-podcast-channel.ts` |
 
 ## Verification details
 

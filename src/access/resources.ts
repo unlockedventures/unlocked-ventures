@@ -32,6 +32,7 @@ export const permissionResources = [
     ['podcast-page', 'Podcast page'],
     ['trusted-by', 'Trusted by'],
     ['contact', 'Contact'],
+    ['solution-sidebar', 'Solution page sidebar'],
     ['site', 'Site settings'],
   ].map(([slug, label]) => ({ slug, label, kind: 'global' })),
 ] as const

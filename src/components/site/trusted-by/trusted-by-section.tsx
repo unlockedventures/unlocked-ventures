@@ -36,6 +36,8 @@ function LogoRow({ logos, hidden = false }: { logos: readonly TrustedLogo[]; hid
             alt={hidden ? '' : logo.name}
             width={logo.width}
             height={logo.height}
+            decoding="async"
+            fetchPriority="low"
             className="block shrink-0 grayscale transition-[filter] duration-300 group-hover:grayscale-0"
           />
         </li>

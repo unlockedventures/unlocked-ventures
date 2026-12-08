@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Install a pinned Gitleaks CLI and scan the repo (full git history).
-# Used by .github/workflows/gitleaks.yml and deploy-ionos.yml.
+# Used by Deploy IONOS through .github/workflows/gitleaks.yml.
 set -euo pipefail
 
 GITLEAKS_VERSION="${GITLEAKS_VERSION:-8.30.1}"

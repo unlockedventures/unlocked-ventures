@@ -60,7 +60,7 @@ export function RichText({ data, className }: RichTextProps) {
                 </video>
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={src} alt={alt} className="h-auto w-full" loading="lazy" />
+                <img src={src} alt={alt} className="h-auto w-full" loading="lazy" decoding="async" />
               )}
               {caption ? (
                 <figcaption className="mt-3 font-sans text-sm leading-5 text-[#484D56]">{caption}</figcaption>

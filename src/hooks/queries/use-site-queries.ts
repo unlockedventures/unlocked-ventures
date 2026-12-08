@@ -14,6 +14,7 @@ import type { LocationsSectionProps } from '@/components/site/locations/location
 import type { PodcastListingCopy } from '@/components/site/podcast/podcast-listing'
 import type { PodcastPageContent } from '@/components/site/podcast/podcast-page'
 import type { RecentPodcastSectionProps } from '@/components/site/recent-podcast/recent-podcast-section'
+import type { SolutionSidebarSection } from '@/components/site/solutions/solution-sidebar'
 import type { StrategicAdvisorySectionProps } from '@/components/site/strategic-advisory/strategic-advisory-section'
 import type { CaseStudiesListingCopy } from '@/components/site/success-stories/case-studies-listing'
 import type { SuccessStoriesSectionProps } from '@/components/site/success-stories/success-stories-section'
@@ -208,6 +209,13 @@ export function useSolution(slug: string) {
     queryKey: siteKeys.solution(slug),
     queryFn: () => fetchSolution<SolutionContent>(slug),
     enabled: Boolean(slug),
+  })
+}
+
+export function useSolutionSidebar() {
+  return useQuery({
+    queryKey: siteKeys.solutionSidebar(),
+    queryFn: () => fetchSiteResource<SolutionSidebarSection[]>('solution-sidebar'),
   })
 }
 

@@ -50,6 +50,7 @@ export const adminSlugOrder = [
   'site-header',
   'site-footer',
   'solutions',
+  'solution-sidebar',
   'strategic-growth',
   'about',
   'podcast-page',

@@ -66,6 +66,9 @@ export function LocationsSection({
             <img
               src={mapSrc}
               alt=""
+              decoding="async"
+              loading="lazy"
+              fetchPriority="low"
               className="h-auto w-full min-[1440px]:h-[468px] min-[1440px]:object-contain"
             />
           ) : null}

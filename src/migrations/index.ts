@@ -5,6 +5,7 @@ import * as homeMenuSources from './20261023_140000_home_menu_sources'
 import * as podcastAudioDuration from './20261028_120000_podcast_audio_duration'
 import * as podcastAudioPreview from './20261028_150000_podcast_audio_preview'
 import * as editableGeminiPrompts from './20261028_160000_editable_gemini_prompts'
+import * as solutionSidebar from './20261203_130000_solution_sidebar'
 import * as homeSections from './20261202_120000_home_sections'
 import * as migration_20261009_120000_ensure_additive_schema from './20261009_120000_ensure_additive_schema'
 
@@ -36,6 +37,11 @@ export const migrations = [
     up: editableGeminiPrompts.up,
     down: editableGeminiPrompts.down,
     name: '20261028_160000_editable_gemini_prompts',
+  },
+  {
+    up: solutionSidebar.up,
+    down: solutionSidebar.down,
+    name: '20261203_130000_solution_sidebar',
   },
   { up: homeSections.up, down: homeSections.down, name: '20261202_120000_home_sections' },
 ]

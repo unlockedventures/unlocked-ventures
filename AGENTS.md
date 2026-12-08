@@ -29,8 +29,9 @@ Payload CMS 3, PostgreSQL and Tailwind CSS. Read README.md for setup and command
 - Respect task-specific verification instructions. Report checks actually run,
   failures and unverified behavior; never claim unrun tests passed.
 - Do not push, merge or deploy unless the user authorizes it. Phrases that mean
-  **prod deploy** (see below) are that authorization for tagging and pushing the
-  release tag only — not for merging unrelated branches or force-pushing.
+  **prod deploy** (see below) authorize the remote-`main` check and, only when
+  that check is clean, tagging and pushing the release tag. They do not authorize
+  merging unrelated branches or force-pushing.
 
 ## Deploy packaging boundary
 
@@ -42,10 +43,12 @@ Keep **deployment / VPS / CI packaging** inside:
 - `.github/workflows/*` and `.github/scripts/*` (Actions + remote deploy helpers)
 
 Do **not** push deploy-only procedures, host networking, or VPS runbooks into
-`src/` feature work. Day-to-day coding uses `pnpm` (see `README.md`). Operator
-detail and AI deploy context live in gitignored `automation/`
-(`WHEN-VPS-READY.md`, `README.DOCKER.md`, `AGENTS.md`, PDF). When the VPS is
-ready, follow `automation/WHEN-VPS-READY.md` (includes scp backup upload).
+`src/` feature work. Day-to-day coding uses `pnpm` (see `README.md`). Shared
+AI context is this file. The gitignored `automation/` directory is local
+operator material on one machine (notes, backups, PDFs). Other developers do
+not receive it when they fetch. Do not require it to understand or trigger a
+deploy. Do not upload or import a backup onto the VPS unless the user explicitly
+asks for that specific load.
 Image boot helpers that Dockerfiles copy (`scripts/docker-app-entrypoint.mjs`,
 `scripts/ensure-*.sql`) count as packaging, not application product logic.
 
@@ -58,16 +61,56 @@ This section is **self-contained**. Agents can trigger a production deploy from 
 file alone — the gitignored `automation/` folder is optional operator/AI context and
 must **not** be required to cut or push a release tag.
 
-When the user asks to **deploy**, **prod deploy**, **deploy it**, **trigger deploy**,
-**trigger deploy workflow**, or equivalent, do **not** run `workflow_dispatch` by
-default and do **not** wait for a push to `main` alone. Production deploys are
-started only by pushing an annotated tag in the form `prod-yyyy.MM.n`.
+Any developer with push access to this repository can start that deploy by telling
+their AI **deploy**, **prod deploy**, **deploy it**, **trigger deploy**, or
+**trigger deploy workflow**. This section is the shared contract. It is in git, so a
+fresh clone is enough. Do not require the gitignored `automation/` folder, a local
+snapshot, or a special machine.
 
-### What to do
+Those phrases authorize the check below and, **only if it is clean**, the annotated
+tag push. Do **not** run `workflow_dispatch` by default and do **not** wait for a
+push to `main` alone. Production deploys are started only by pushing an annotated
+tag in the form `prod-yyyy.MM.n`.
+
+### Before the tag — compare remote `main`
+
+Do this on every deploy request, including when `automation/` is missing. Do not
+tag first.
+
+1. `git fetch origin --tags`.
+2. Compare **`origin/main`** with the latest `prod-*` tag (what is live versus what
+   would ship):
+
+```bash
+git fetch origin --tags
+PREV=$(git describe --tags --match 'prod-*' --abbrev=0 origin/main)
+git log --oneline "${PREV}..origin/main"
+git diff --stat "${PREV}...origin/main"
+```
+
+   Read the diff, not only the stat. Open migrations, `scripts/ensure-*.sql`,
+   `src/payload.config.ts` seeds/`onInit`, and any Dockerfile, compose, or
+   `.github/` change in that range.
+3. If local `main` is not the same commit as `origin/main`, say so. Tag
+   `origin/main` only. Do not tag uncommitted local edits.
+4. **Stop and do not tag** when the range would change existing live data:
+   - `DROP`, `TRUNCATE`, `DELETE`, or `UPDATE` of existing tables or rows
+   - `ALTER` that drops or rewrites existing columns
+   - a seed or backfill that overwrites editor content
+   - import, wipe, or replace of Postgres or media (`--wipe`, `down -v`,
+     restoring a `.tar.gz` onto the VPS)
+   - deploy packaging that removes the bind mounts
+   - SQL or a schema push whose effect on existing rows cannot be shown
+5. **Clean** means existing rows and media files stay. New empty tables
+   (`CREATE TABLE IF NOT EXISTS` only), code that reads current content, and UI
+   changes are clean. Tell the user that conclusion in a few sentences, naming
+   the commit range, then continue.
+
+### What to do after the range is clean
 
 1. Ensure work to ship is committed on the `main` branch (checkout/create commits
    there if the user already asked for that work on main).
-2. `git fetch origin --tags` and choose the next tag:
+2. Choose the next tag from the fetch above:
    - Pattern: `prod-YYYY.MM.N` (month zero-padded `01`–`12`; `N` starts at `1` each
      month and increments: `prod-2026.11.1`, `prod-2026.11.2`, …).
    - List existing: `git tag -l "prod-$(date -u +%Y.%m).*"` (use the user’s “today”
@@ -128,11 +171,15 @@ back to anonymous HTTPS if the repo is private.
 ### Do not
 
 - Deploy by pushing the `main` branch alone (that does not trigger deploy).
+- Expect Gitleaks on a push or a pull request. It runs only inside **Deploy IONOS**,
+  before that workflow contacts the VPS.
 - Invent tags outside `prod-yyyy.MM.n`.
 - Tag commits that are not on `main`.
 - Skip the annotated `-m` message.
 - Refuse or stall a deploy only because `automation/` is missing.
 - Wipe or replace VPS Postgres/media during a normal tag deploy.
+- Delete `automation/backups/*.tar.gz` or the live VPS Postgres/media directories.
+  Client and production data is crucial. A new dump does not replace an older one.
 
 ## AI tool onboarding
 
@@ -185,8 +232,9 @@ is requested or included in the task scope.
 - `src/payload-types.ts`, `src/app/(payload)/admin/importMap.js`: generated output.
 - Deploy packaging: Dockerfiles, `docker-compose*.yml`, `.github/workflows`,
   `.github/scripts` (see § Deploy packaging boundary).
-- `automation/` (gitignored): **all** deploy docs + AI deploy context
-  (`README.DOCKER.md`, `AGENTS.md`, backups, PDF). Read before Compose/Actions edits.
+- `automation/` (gitignored, absent from a fresh clone): local operator notes,
+  backups, and PDFs. Shared AI context is this file and the tool entry points
+  under § AI tool onboarding.
 
 ## Header menu inheritance
 
@@ -213,19 +261,72 @@ post-live rows (contact messages, newer media). A naive full-dump
 `INSERT … ON CONFLICT DO NOTHING` **duplicates** Payload array rows (old vs
 develop string IDs) and breaks header/footer/home — do not repeat that pattern.
 Prefer staging restore + replace/dedupe of globals/arrays, then sync parent
-`id = 1` fields and homepage `menu_source`. Detail lives in gitignored
-`automation/2026-11-30-ai-context.md`. Normal `prod-*` deploys still must
+`id = 1` fields and homepage `menu_source`. Normal `prod-*` deploys still must
 **reuse** bind-mounted Postgres/media (never wipe).
+
+## Public image loading (2026-12-04)
+
+Homepage images are `/api/media/file/<filename>` on the Payload media disk
+(`UV_MEDIA_DIR`). Do not put those URLs back on `limit_req zone=uv_general`
+(10r/s, burst 20). `ensure-nginx-zero-downtime.sh` serves one path segment from
+disk, allows 10000r/s on `uv_media`, and falls back to the app on 403/404.
+Files stay mode 700; only the nginx user gets read via ACL. nginx 1.24 uses
+`listen … http2`, not `http2 on`. Admin and login limits stay as they are.
+Unit: `aidlc/aidlc-docs/units/nginx-media-request-rate/`.
+
+A failed media image is retried by the head script in
+`src/components/site/media-load-recovery.tsx`. Do not mark an image loaded from
+`onError`. Do not set `loading="lazy"` on images inside a horizontal scroller.
 
 ## Deploy edge health (2026-11-30)
 
 `prod-2026.11.19` false-failed on a brittle `Unlocked Ventures` literal in the
-edge body. `remote-compose-up.sh` now accepts wordmark/`<title>`/aria-label
-markers (`body_looks_like_site`) with `Accept-Encoding: identity`. Shipped via
-`prod-2026.11.20`. Unit: `aidlc/aidlc-docs/units/deploy-edge-health-probe/`.
+edge body. `prod-2026.12.4` false-failed again: `pipefail` plus `grep -q` on a
+piped homepage body returns SIGPIPE 141 even when the brand text is present.
+The probe lives in `.github/scripts/site-health.sh` and greps a file. Do not
+pipe a response body into grep in `remote-compose-up.sh` or `site-health.sh`.
+`bash .github/scripts/test-site-health.sh` must pass before a deploy contacts
+the VPS. It also runs on pull requests and on `main`. Unit:
+`aidlc/aidlc-docs/units/deploy-edge-health-probe/`.
+
+## Local safety archives (2026-12-03)
+
+Live CMS data is the VPS bind mounts. Local copies under gitignored
+`automation/backups/` are safety archives only. Never commit them. Never delete
+a `.tar.gz`. Never delete VPS Postgres or media.
+
+Future live dumps use Bangladesh time (`Asia/Dhaka`) and an English month
+abbreviation:
+
+`backup-of-db-and-media-at-yyyy-MMM-dd-bdt-hh:mm:ss.tar.gz`
+
+Example: `backup-of-db-and-media-at-2026-Dec-03-bdt-19:40:00.tar.gz` (latest
+live DB + media pull on 3 Dec 2026). Keep the older dated copies, including
+`develop-20261130-171032.tar.gz` and `unlocked-ventures-20261105-120601.tar.gz`.
+Do not load any of them onto the VPS without hard explicit permission.
+
+Adding new empty tables with additive `CREATE TABLE IF NOT EXISTS` does not
+rewrite existing rows. That work is not a reason to drop backups or replace the
+live database.
+
+## Production line (7 Dec 2026)
+
+Last successful production tag: **`prod-2026.12.5`** at `d2a0719`. Deploy IONOS
+run 47821501418 succeeded. That release serves public images from disk and
+retries a failed image load, and the homepage health probe greps a file instead
+of piping the body into `grep`. `prod-2026.12.4` failed that probe and rolled
+back. It is not the live release.
+
+`main` also contains `74709c5`: Gitleaks runs only when Deploy IONOS calls it.
+A push to `main` does not deploy and does not start Gitleaks. The homepage
+health probe workflow still runs on pull requests and on `main`.
+
+Do not copy a tag number or commit from this section into a new release. Fetch
+and compare `origin/main` with the latest `prod-*` tag. After `prod-2026.12.5`,
+the next December tag is `prod-2026.12.6` only when `git tag -l 'prod-2026.12.*'`
+shows no higher `N`.
 
 ## Git contributor hygiene (2026-11-30)
 
 `main` was history-rewritten to drop tooling `Co-authored-by` trailers and squash
 the operator tip into three commits (same tree). Do not re-add those trailers.
-Detail: gitignored `automation/2026-11-30-ai-context.md`.

@@ -86,6 +86,8 @@ function StoryCard({ story }: { story: CaseStudyCard }) {
         <img
           src={story.imageSrc}
           alt=""
+          decoding="async"
+          loading="lazy"
           className="absolute top-0 left-0 h-[72%] w-full object-cover object-top grayscale md:top-[-40px] md:h-[377px]"
         />
       ) : null}
