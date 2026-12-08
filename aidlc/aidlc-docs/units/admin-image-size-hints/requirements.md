@@ -17,7 +17,7 @@ places, the largest size from the guide is shown.
 - [x] Locations map 748 × 469.
 - [x] About: team photo 3012 × 1120, experience badge 300 × 77, founder photo 1090 × 1254, how-we-work icon 90 × 90.
 - [x] Solutions article image 2904 × 1348; related solution icons 165 × 42 (Solutions and Strategic Growth).
-- [x] Contact illustration SVG; contact card icons 2× typed width/height.
+- [x] Contact illustration SVG; contact card icons 67 × 67 (user override).
 - [x] Footer contact icons 48 × 48 or SVG; social icons 40px tall or SVG.
 
 ## Constraints

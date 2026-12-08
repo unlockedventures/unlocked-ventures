@@ -72,7 +72,7 @@ export const Contact: GlobalConfig = {
         { name: 'label', type: 'text', label: 'Label', required: true },
         { name: 'value', type: 'text', label: 'Details', required: true },
         linkField(),
-        { name: 'icon', type: 'upload', label: 'Icon (2× the icon width / height below)', relationTo: 'media', required: true, admin: { description: 'Choose a different file to replace this icon. Add or remove a card with the controls on this list.' } },
+        { name: 'icon', type: 'upload', label: 'Icon (67 × 67)', relationTo: 'media', required: true, admin: { description: 'Choose a different file to replace this icon. Add or remove a card with the controls on this list.' } },
         sizeField('displayWidth', 'Icon width (pixels)'),
         sizeField('displayHeight', 'Icon height (pixels)'),
       ],
