@@ -298,12 +298,31 @@ a `.tar.gz`. Never delete VPS Postgres or media.
 Future live dumps use Bangladesh time (`Asia/Dhaka`) and an English month
 abbreviation:
 
-`backup-of-db-and-media-at-yyyy-MMM-dd-bdt-hh:mm:ss.tar.gz`
+`backup-of-db-and-media-at-yyyy-MMM-dd-bdt-HHh-MMm-SSs.tar.gz`
 
-Example: `backup-of-db-and-media-at-2026-Dec-03-bdt-19:40:00.tar.gz` (latest
-live DB + media pull on 3 Dec 2026). Keep the older dated copies, including
-`develop-20261130-171032.tar.gz` and `unlocked-ventures-20261105-120601.tar.gz`.
+The clock is `14h-45m-33s`, with hyphens and no colon, so the name can be sent in Teams and saved on Windows.
+Stamp: `TZ=Asia/Dhaka LC_TIME=C date +%Y-%b-%d-bdt-%Hh-%Mm-%Ss`.
+
+Example: `backup-of-db-and-media-at-2026-Dec-08-bdt-14h-45m-33s.tar.gz` (latest
+live DB + media pull on 8 Dec 2026, 124 MB). Inside it: custom `database.dump`
+(359882 bytes) and `media/` (266 files). The site stayed up. The VPS `/tmp`
+copy was removed after download. Live Postgres and media were not changed.
+
+Same-day rename to the `14h-45m-33s` clock, bytes unchanged:
+`…-2026-Dec-03-bdt-19h-40m-00s.tar.gz`,
+`…-2026-Dec-01-bdt-16h-12m-21s.tar.gz`,
+`…-2026-Dec-01-bdt-15h-54m-53s.tar.gz`.
+Keep those, plus `develop-20261130-171032.tar.gz` and
+`unlocked-ventures-20261105-120601.tar.gz`.
 Do not load any of them onto the VPS without hard explicit permission.
+
+When `automation/` is present, the copy-paste dump is
+`automation/unlocked-venture-deployment.pdf` § Manual live backup with bash
+and scp, and `automation/WHEN-VPS-READY.md` §5b. Fill in `VPS_HOST`,
+`VPS_USER`, and `VPS_PASSWORD`. Current operator notes:
+`automation/2026-12-08-ai-context.md`. Older dated notes stay. Do not delete
+them. Redirect `docker compose exec` stdin from `/dev/null` when the remote
+command is fed as a script, or the dump file is never written.
 
 Adding new empty tables with additive `CREATE TABLE IF NOT EXISTS` does not
 rewrite existing rows. That work is not a reason to drop backups or replace the
