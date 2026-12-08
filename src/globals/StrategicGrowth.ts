@@ -64,7 +64,7 @@ export const StrategicGrowth: GlobalConfig = {
             {
               name: 'illustration',
               type: 'upload',
-              label: 'Illustration',
+              label: 'Illustration (SVG)',
               relationTo: 'media',
               admin: {
                 description: 'Choose a different file to replace this picture.',
@@ -201,7 +201,7 @@ export const StrategicGrowth: GlobalConfig = {
                 {
                   name: 'icon',
                   type: 'upload',
-                  label: 'Icon',
+                  label: 'Icon (165 × 42)',
                   relationTo: 'media',
                   admin: {
                     description: 'Choose a different file to replace this icon. Add or remove a solution with the controls on this list.',

@@ -54,6 +54,7 @@ import { DigitalEngineering } from './globals/DigitalEngineering'
 import { Footer } from './globals/Footer'
 import { Header } from './globals/Header'
 import { Hero } from './globals/Hero'
+import { HomeSections } from './globals/HomeSections'
 import { Navigation } from './globals/Navigation'
 import { LatestNews } from './globals/LatestNews'
 import { Locations } from './globals/Locations'
@@ -126,6 +127,7 @@ export default buildConfig({
     About,
     AwardsSection,
     Hero,
+    HomeSections,
     Navigation,
     DigitalEngineering,
     Footer,

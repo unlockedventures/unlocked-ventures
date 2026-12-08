@@ -97,7 +97,7 @@ export const Solutions: CollectionConfig = {
             {
               name: 'heroImage',
               type: 'upload',
-              label: 'Article image',
+              label: 'Article image (2904 × 1348)',
               relationTo: 'media',
               admin: {
                 description: 'Main image under the short description.',
@@ -172,7 +172,7 @@ export const Solutions: CollectionConfig = {
                 {
                   name: 'icon',
                   type: 'upload',
-                  label: 'Icon',
+                  label: 'Icon (165 × 42)',
                   relationTo: 'media',
                 },
                 sizeField('iconWidth', 'Icon width (pixels)'),

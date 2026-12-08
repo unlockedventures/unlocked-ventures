@@ -15,6 +15,7 @@ export const permissionResources = [
     ['about', 'About'],
     ['awards-section', 'Awards section'],
     ['hero', 'Hero'],
+    ['home-sections', 'Homepage section order'],
     ['navigation', 'Navigation'],
     ['digital-engineering', 'Digital engineering'],
     ['site-footer', 'Footer'],

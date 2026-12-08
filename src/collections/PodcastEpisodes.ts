@@ -360,7 +360,7 @@ export const PodcastEpisodes: CollectionConfig = {
     {
       name: 'image',
       type: 'upload',
-      label: 'Upload image',
+      label: 'Upload image (1920 × 1080, 16:9)',
       relationTo: 'media',
       admin: {
         condition: (_data, siblingData) => siblingData?.imageSource !== 'url',

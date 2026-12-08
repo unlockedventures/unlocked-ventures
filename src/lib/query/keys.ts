@@ -14,6 +14,7 @@ export const siteKeys = {
   recentPodcast: () => [...siteKeys.all, 'recent-podcast'] as const,
   latestNews: () => [...siteKeys.all, 'latest-news'] as const,
   locations: () => [...siteKeys.all, 'locations'] as const,
+  homeSections: () => [...siteKeys.all, 'home-sections'] as const,
   about: () => [...siteKeys.all, 'about'] as const,
   contact: () => [...siteKeys.all, 'contact'] as const,
   ourSuccesses: () => [...siteKeys.all, 'our-successes'] as const,
@@ -42,6 +43,7 @@ export type SiteResource =
   | 'recent-podcast'
   | 'latest-news'
   | 'locations'
+  | 'home-sections'
   | 'about'
   | 'contact'
   | 'our-successes'

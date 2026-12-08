@@ -63,7 +63,7 @@ export const Hero: GlobalConfig = {
     {
       name: 'primaryImage',
       type: 'upload',
-      label: 'Large photo',
+      label: 'Large photo (558 × 628)',
       relationTo: 'media',
       admin: {
         description: 'Choose a different file to replace this photo.',
@@ -72,7 +72,7 @@ export const Hero: GlobalConfig = {
     {
       name: 'secondaryImage',
       type: 'upload',
-      label: 'Smaller photo',
+      label: 'Smaller photo (694 × 474)',
       relationTo: 'media',
       admin: {
         description: 'Choose a different file to replace this photo.',
@@ -81,7 +81,7 @@ export const Hero: GlobalConfig = {
     {
       name: 'badgeImage',
       type: 'upload',
-      label: 'Badge',
+      label: 'Badge (268 × 268)',
       relationTo: 'media',
       admin: {
         description: 'Choose a different file to replace this badge.',

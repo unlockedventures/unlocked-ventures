@@ -23,7 +23,7 @@ export const TrustedLogos: CollectionConfig = {
   defaultSort: 'sortOrder',
   fields: [
     { name: 'name', type: 'text', required: true },
-    { name: 'logo', type: 'upload', label: 'Logo', relationTo: 'media', required: true, admin: { description: 'This picture is shown in the Trusted by row. Choose a different file to replace it.' } },
+    { name: 'logo', type: 'upload', label: 'Logo (165 × 41)', relationTo: 'media', required: true, admin: { description: 'This picture is shown in the Trusted by row. Choose a different file to replace it.' } },
     sizeField('displayWidth', 'Width on the site (pixels)'),
     sizeField('displayHeight', 'Height on the site (pixels)'),
     {

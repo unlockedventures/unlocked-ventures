@@ -29,7 +29,7 @@ export const NewsPosts: CollectionConfig = {
     {
       name: 'image',
       type: 'upload',
-      label: 'Picture',
+      label: 'Picture (440 × 440)',
       relationTo: 'media',
       admin: { description: 'The photo on this article. Choose a different file to replace it.' },
     },
@@ -43,7 +43,7 @@ export const NewsPosts: CollectionConfig = {
     {
       name: 'authorImage',
       type: 'upload',
-      label: 'Author photo',
+      label: 'Author photo (160 × 160)',
       relationTo: 'media',
       admin: { description: 'Circular photo next to the author name.' },
     },

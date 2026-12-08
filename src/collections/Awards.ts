@@ -39,7 +39,7 @@ export const Awards: CollectionConfig = {
     {
       name: 'logo',
       type: 'upload',
-      label: 'Logo',
+      label: 'Logo (max 113 × 37)',
       relationTo: 'media',
       required: true,
       admin: {
