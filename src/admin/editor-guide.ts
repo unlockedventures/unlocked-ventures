@@ -29,6 +29,7 @@ export const adminGroupOrder = [
 ]
 
 export const adminSlugOrder = [
+  'home-sections',
   'hero',
   'trusted-by',
   'trusted-logos',

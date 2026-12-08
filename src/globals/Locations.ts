@@ -17,7 +17,7 @@ export const Locations: GlobalConfig = {
     {
       name: 'map',
       type: 'upload',
-      label: 'Map',
+      label: 'Map (748 × 469)',
       relationTo: 'media',
       required: true,
       admin: {

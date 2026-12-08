@@ -170,7 +170,7 @@ function CategoryFilter({
           id={listId}
           role="listbox"
           aria-label="Category"
-          className="absolute top-full right-0 z-20 mt-1 min-w-full border border-[#484D56] bg-white py-2 shadow-sm"
+          className="absolute top-full right-0 z-20 mt-1 max-h-80 min-w-full overflow-y-auto border border-[#484D56] bg-white py-2 shadow-sm"
         >
           {['all', ...categories].map((category) => {
             const label = category === 'all' ? allLabel : category
@@ -267,7 +267,7 @@ export function CaseStudiesListing({
             ))}
           </ul>
         ) : (
-          <p className="font-sans text-base leading-6 text-[#23313C]">{copy.emptyLabel}</p>
+          <p className="min-h-80 font-sans text-base leading-6 text-[#23313C]">{copy.emptyLabel}</p>
         )}
 
         {hasMore ? (

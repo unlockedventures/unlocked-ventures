@@ -19,7 +19,6 @@ export const SuccessBadges: CollectionConfig = {
   },
   admin: {
     group: adminGroups.successStories,
-    hidden: true,
     hideAPIURL: true,
     useAsTitle: 'name',
     description: 'Unique badges for success stories. Create them from the Badge field (+).',

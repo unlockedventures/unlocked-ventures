@@ -113,6 +113,7 @@ export interface Config {
     about: About;
     'awards-section': AwardsSection;
     hero: Hero;
+    'home-sections': HomeSection;
     navigation: Navigation;
     'digital-engineering': DigitalEngineering;
     'site-footer': SiteFooter;
@@ -136,6 +137,7 @@ export interface Config {
     about: AboutSelect<false> | AboutSelect<true>;
     'awards-section': AwardsSectionSelect<false> | AwardsSectionSelect<true>;
     hero: HeroSelect<false> | HeroSelect<true>;
+    'home-sections': HomeSectionsSelect<false> | HomeSectionsSelect<true>;
     navigation: NavigationSelect<false> | NavigationSelect<true>;
     'digital-engineering': DigitalEngineeringSelect<false> | DigitalEngineeringSelect<true>;
     'site-footer': SiteFooterSelect<false> | SiteFooterSelect<true>;
@@ -1644,6 +1646,35 @@ export interface Hero {
   createdAt?: string | null;
 }
 /**
+ * Drag the rows to change the order of sections on the homepage. Open a row and untick “Show” to hide that section. The hero banner always stays at the top.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-sections".
+ */
+export interface HomeSection {
+  id: number;
+  sections?:
+    | {
+        section?:
+          | (
+              | 'trusted-by'
+              | 'strategic-advisory'
+              | 'digital-engineering'
+              | 'success-stories'
+              | 'awards'
+              | 'recent-podcast'
+              | 'latest-news'
+              | 'locations'
+            )
+          | null;
+        enabled?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * The links in the header. This is what people use to move around the site.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2602,6 +2633,22 @@ export interface HeroSelect<T extends boolean = true> {
   secondaryImage?: T;
   badgeImage?: T;
   badgeAlt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-sections_select".
+ */
+export interface HomeSectionsSelect<T extends boolean = true> {
+  sections?:
+    | T
+    | {
+        section?: T;
+        enabled?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

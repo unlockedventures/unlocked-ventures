@@ -37,7 +37,7 @@ export const Footer: GlobalConfig = {
         {
           name: 'icon',
           type: 'upload',
-          label: 'Icon',
+          label: 'Icon (48 × 48 or SVG)',
           relationTo: 'media',
           required: true,
           admin: {
@@ -118,7 +118,7 @@ export const Footer: GlobalConfig = {
         {
           name: 'icon',
           type: 'upload',
-          label: 'Icon',
+          label: 'Icon (40px tall or SVG)',
           relationTo: 'media',
           required: true,
           admin: {

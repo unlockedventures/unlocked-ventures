@@ -8,6 +8,7 @@ import { getErrorContent } from '@/data/get-error-content'
 import { getFooter } from '@/data/get-footer'
 import { getHeader } from '@/data/get-header'
 import { getHero } from '@/data/get-hero'
+import { getHomeSections } from '@/data/get-home-sections'
 import { getInsights } from '@/data/get-insights'
 import { getLatestNews } from '@/data/get-latest-news'
 import { getLocations } from '@/data/get-locations'
@@ -43,6 +44,7 @@ export const siteLoaders: Record<SiteResource, Loader> = {
   'recent-podcast': getRecentPodcast,
   'latest-news': getLatestNews,
   locations: getLocations,
+  'home-sections': getHomeSections,
   about: getAbout,
   contact: getContact,
   'our-successes': getOurSuccesses,
@@ -71,6 +73,7 @@ export const siteResourceKeys: Record<SiteResource, readonly unknown[]> = {
   'recent-podcast': siteKeys.recentPodcast(),
   'latest-news': siteKeys.latestNews(),
   locations: siteKeys.locations(),
+  'home-sections': siteKeys.homeSections(),
   about: siteKeys.about(),
   contact: siteKeys.contact(),
   'our-successes': siteKeys.ourSuccesses(),

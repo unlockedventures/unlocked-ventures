@@ -56,7 +56,7 @@ export const StrategicAdvisory: GlobalConfig = {
         {
           name: 'icon',
           type: 'upload',
-          label: 'Icon',
+          label: 'Icon (Enterprise 210 × 204, Early-stage 210 × 210)',
           relationTo: 'media',
           admin: {
             description: 'The icon on this card. Choose a different file to replace it.',

@@ -94,7 +94,12 @@ function SidebarGroup({
                     active ? 'text-white' : 'text-[#33353F]/45 group-hover:text-[#33353F]/70',
                   )}
                 >
-                  <ArrowUpRight className="transition-transform duration-300 ease-out group-hover:rotate-45 group-focus-visible:rotate-45" />
+                  <ArrowUpRight
+                    className={cn(
+                      'transition-transform duration-300 ease-out group-hover:rotate-45 group-focus-visible:rotate-45 motion-reduce:transition-none',
+                      active && 'rotate-45',
+                    )}
+                  />
                 </span>
               </Link>
             </li>

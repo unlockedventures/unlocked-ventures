@@ -52,7 +52,7 @@ export const CaseStudies: CollectionConfig = {
       },
     },
     { name: 'description', type: 'textarea' },
-    { name: 'image', type: 'upload', label: 'Picture', relationTo: 'media', admin: { description: 'The photo on this story. Choose a different file to replace it.' } },
+    { name: 'image', type: 'upload', label: 'Picture (2656 × 1494, 16:9)', relationTo: 'media', admin: { description: 'The photo on this story. Choose a different file to replace it.' } },
     {
       name: 'featured',
       type: 'checkbox',

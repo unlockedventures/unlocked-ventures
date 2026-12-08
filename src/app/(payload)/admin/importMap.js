@@ -42,6 +42,7 @@ import { RelationshipFeatureClient as RelationshipFeatureClient_e70f5e05f09f93e0
 import { BlockquoteFeatureClient as BlockquoteFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { HorizontalRuleFeatureClient as HorizontalRuleFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { InlineToolbarFeatureClient as InlineToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
+import { HomeSectionRowLabel as HomeSectionRowLabel_dcb852d2469835c67a45e60dc21a5bc9 } from '@/components/admin/home-section-row-label'
 import { HomeMenuSourceField as HomeMenuSourceField_7dcb0d78fe43d7f3d75304a0c517a579 } from '@/components/admin/home-menu-source-field'
 import { HomeMenuGroupField as HomeMenuGroupField_7dcb0d78fe43d7f3d75304a0c517a579 } from '@/components/admin/home-menu-source-field'
 import { HomeMenuPresentationField as HomeMenuPresentationField_7dcb0d78fe43d7f3d75304a0c517a579 } from '@/components/admin/home-menu-source-field'
@@ -100,6 +101,7 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#BlockquoteFeatureClient": BlockquoteFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#HorizontalRuleFeatureClient": HorizontalRuleFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#InlineToolbarFeatureClient": InlineToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
+  "@/components/admin/home-section-row-label#HomeSectionRowLabel": HomeSectionRowLabel_dcb852d2469835c67a45e60dc21a5bc9,
   "@/components/admin/home-menu-source-field#HomeMenuSourceField": HomeMenuSourceField_7dcb0d78fe43d7f3d75304a0c517a579,
   "@/components/admin/home-menu-source-field#HomeMenuGroupField": HomeMenuGroupField_7dcb0d78fe43d7f3d75304a0c517a579,
   "@/components/admin/home-menu-source-field#HomeMenuPresentationField": HomeMenuPresentationField_7dcb0d78fe43d7f3d75304a0c517a579,

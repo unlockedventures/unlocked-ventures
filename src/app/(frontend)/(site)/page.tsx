@@ -37,6 +37,7 @@ export default async function HomePage() {
     'recent-podcast',
     'latest-news',
     'locations',
+    'home-sections',
   ])
 
   return (

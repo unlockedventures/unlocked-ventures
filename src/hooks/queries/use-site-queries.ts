@@ -25,6 +25,7 @@ import type { NavigationData } from '@/data/get-navigation'
 import type { SiteContent } from '@/data/get-site'
 import type { SolutionContent } from '@/data/get-solution'
 import type { StrategicGrowthContent } from '@/data/get-strategic-growth'
+import type { HomeSectionKey } from '@/lib/home-sections'
 import { fetchSiteResource, fetchSolution } from '@/lib/query/fetchers'
 import { siteKeys } from '@/lib/query/keys'
 
@@ -130,6 +131,13 @@ export function useLocations() {
     queryKey: siteKeys.locations(),
     queryFn: () =>
       fetchSiteResource<Omit<LocationsSectionProps, 'className'> | null>('locations'),
+  })
+}
+
+export function useHomeSections() {
+  return useQuery({
+    queryKey: siteKeys.homeSections(),
+    queryFn: () => fetchSiteResource<HomeSectionKey[]>('home-sections'),
   })
 }
 

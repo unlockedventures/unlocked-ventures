@@ -76,6 +76,7 @@ const sqlFiles = [
   join(__dirname, 'ensure-podcast-audio-preview.sql'),
   join(__dirname, 'ensure-editable-gemini-prompts.sql'),
   join(__dirname, 'ensure-solution-sidebar.sql'),
+  join(__dirname, 'ensure-home-sections.sql'),
 ]
 const client = new pg.Client({ connectionString: databaseUrl })
 
