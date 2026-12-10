@@ -27,6 +27,8 @@ export type StrategicAdvisorySectionProps = {
   groups: readonly AdvisoryGroup[]
   className?: string
   flushTop?: boolean
+  /** With `flushTop`, keep 64px under the Trusted-by border line instead of 0. */
+  afterBorder?: boolean
 }
 
 const arrowHoverClassName =
@@ -103,6 +105,7 @@ export function StrategicAdvisorySection({
   groups,
   className,
   flushTop = false,
+  afterBorder = false,
 }: StrategicAdvisorySectionProps) {
   return (
     <section
@@ -113,7 +116,7 @@ export function StrategicAdvisorySection({
       <div
         className={cn(
           'mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-4 py-12 sm:px-6 md:gap-12 md:px-8 md:py-16 xl:gap-12 xl:px-14 xl:pb-[100px]',
-          flushTop ? 'xl:pt-16' : 'xl:pt-[100px]',
+          flushTop ? (afterBorder ? 'xl:pt-16' : 'xl:pt-0') : 'xl:pt-[100px]',
         )}
       >
         <div className="flex flex-col items-start justify-between gap-5 md:flex-row md:items-end">

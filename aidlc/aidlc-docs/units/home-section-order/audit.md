@@ -24,3 +24,7 @@
   `home-page-view.tsx`; visual check by user.
 - 2026-12-10: User decision — grey-after-grey white band removed; adjacent grey sections render
   as before. Only the white-section double-gap fix remains on `fix/home-section-spacing`.
+- 2026-12-10: Strategic Advisory after a white section other than Trusted by kept `xl:pt-16`,
+  giving a 164px gap (e.g. Digital Engineering → Strategic Advisory). Added `afterBorder` prop:
+  `flushTop` gives `xl:pt-16` only after Trusted by (border line), otherwise `xl:pt-0`. Default
+  order unchanged. tsc clean on changed files; visual check by user.

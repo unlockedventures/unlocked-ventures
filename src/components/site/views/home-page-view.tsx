@@ -42,7 +42,7 @@ function shouldFlushTop(previous: HomeSectionKey | null, key: HomeSectionKey): b
   return previous !== null && whiteSections.has(previous)
 }
 
-type SectionRenderer = (flushTop: boolean) => ReactNode
+type SectionRenderer = (flushTop: boolean, previous: HomeSectionKey | null) => ReactNode
 
 export function HomePageView() {
   const hero = useHero()
@@ -59,9 +59,13 @@ export function HomePageView() {
 
   const renderers: Record<HomeSectionKey, SectionRenderer> = {
     'trusted-by': () => (trustedBy.data ? <TrustedBySection {...trustedBy.data} /> : null),
-    'strategic-advisory': (flushTop) =>
+    'strategic-advisory': (flushTop, previous) =>
       strategicAdvisory.data ? (
-        <StrategicAdvisorySection {...strategicAdvisory.data} flushTop={flushTop} />
+        <StrategicAdvisorySection
+          {...strategicAdvisory.data}
+          flushTop={flushTop}
+          afterBorder={previous === 'trusted-by'}
+        />
       ) : null,
     'digital-engineering': (flushTop) =>
       digitalEngineering.data ? (
@@ -95,7 +99,7 @@ export function HomePageView() {
   let previous: HomeSectionKey | null = null
 
   for (const key of order) {
-    const node = renderers[key]?.(shouldFlushTop(previous, key))
+    const node = renderers[key]?.(shouldFlushTop(previous, key), previous)
     if (!node) continue
     rendered.push(<Fragment key={key}>{node}</Fragment>)
     previous = key
