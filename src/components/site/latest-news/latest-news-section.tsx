@@ -26,6 +26,7 @@ export type LatestNewsSectionProps = {
   title: string
   posts: readonly NewsPost[]
   className?: string
+  flushTop?: boolean
 }
 
 const STAGGER_MS = 120
@@ -110,7 +111,12 @@ function NewsCard({
   )
 }
 
-export function LatestNewsSection({ title, posts, className }: LatestNewsSectionProps) {
+export function LatestNewsSection({
+  title,
+  posts,
+  className,
+  flushTop = false,
+}: LatestNewsSectionProps) {
   const sectionRef = useRef<HTMLElement>(null)
   const { visible, playId } = useRevealSection(SECTION_ID)
   const setInView = useRevealStore((state) => state.setInView)
@@ -138,7 +144,12 @@ export function LatestNewsSection({ title, posts, className }: LatestNewsSection
 
   return (
     <section ref={sectionRef} aria-label={title} className={cn('bg-white', className)}>
-      <div className="mx-auto w-full max-w-[1440px] px-4 py-12 sm:px-6 sm:py-14 md:px-8 md:py-16 xl:px-14 xl:py-[100px]">
+      <div
+        className={cn(
+          'mx-auto w-full max-w-[1440px] px-4 py-12 sm:px-6 sm:py-14 md:px-8 md:py-16 xl:px-14 xl:pb-[100px]',
+          flushTop ? 'xl:pt-0' : 'xl:pt-[100px]',
+        )}
+      >
         <ContentSlider
           label={title}
           controlsClassName="gap-[21px]"

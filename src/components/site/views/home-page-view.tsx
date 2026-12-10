@@ -29,14 +29,20 @@ import {
 } from '@/hooks/queries/use-site-queries'
 import { defaultHomeSectionOrder, type HomeSectionKey } from '@/lib/home-sections'
 
-const flushAfter: Partial<Record<HomeSectionKey, HomeSectionKey>> = {
-  'strategic-advisory': 'trusted-by',
-  'digital-engineering': 'strategic-advisory',
-  'success-stories': 'digital-engineering',
-  awards: 'success-stories',
+const whiteSections = new Set<HomeSectionKey>([
+  'strategic-advisory',
+  'digital-engineering',
+  'success-stories',
+  'awards',
+  'latest-news',
+])
+
+function shouldFlushTop(previous: HomeSectionKey | null, key: HomeSectionKey): boolean {
+  if (previous === 'trusted-by') return key === 'strategic-advisory'
+  return previous !== null && whiteSections.has(previous)
 }
 
-type SectionRenderer = (flushTop: boolean) => ReactNode
+type SectionRenderer = (flushTop: boolean, previous: HomeSectionKey | null) => ReactNode
 
 export function HomePageView() {
   const hero = useHero()
@@ -53,9 +59,13 @@ export function HomePageView() {
 
   const renderers: Record<HomeSectionKey, SectionRenderer> = {
     'trusted-by': () => (trustedBy.data ? <TrustedBySection {...trustedBy.data} /> : null),
-    'strategic-advisory': (flushTop) =>
+    'strategic-advisory': (flushTop, previous) =>
       strategicAdvisory.data ? (
-        <StrategicAdvisorySection {...strategicAdvisory.data} flushTop={flushTop} />
+        <StrategicAdvisorySection
+          {...strategicAdvisory.data}
+          flushTop={flushTop}
+          afterBorder={previous === 'trusted-by'}
+        />
       ) : null,
     'digital-engineering': (flushTop) =>
       digitalEngineering.data ? (
@@ -79,7 +89,8 @@ export function HomePageView() {
       ) : recentPodcast.data ? (
         <RecentPodcastSection {...recentPodcast.data} />
       ) : null,
-    'latest-news': () => (latestNews.data ? <LatestNewsSection {...latestNews.data} /> : null),
+    'latest-news': (flushTop) =>
+      latestNews.data ? <LatestNewsSection {...latestNews.data} flushTop={flushTop} /> : null,
     locations: () => (locations.data ? <LocationsSection {...locations.data} /> : null),
   }
 
@@ -88,7 +99,7 @@ export function HomePageView() {
   let previous: HomeSectionKey | null = null
 
   for (const key of order) {
-    const node = renderers[key]?.(previous !== null && flushAfter[key] === previous)
+    const node = renderers[key]?.(shouldFlushTop(previous, key), previous)
     if (!node) continue
     rendered.push(<Fragment key={key}>{node}</Fragment>)
     previous = key
