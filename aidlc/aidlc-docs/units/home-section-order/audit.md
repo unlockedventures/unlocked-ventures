@@ -15,3 +15,12 @@
   `required`); rows identified by the row label. Editors only drag and toggle “Show”. Rows with no
   section are ignored by the resolver. No database change. Types regenerated; local Docker rebuilt;
   `/` 200 and saved order preserved.
+- 2026-12-10: Fix after editor reorder (branch `fix/home-section-spacing`). (1) Double desktop
+  gap, e.g. Success stories → Latest news: `flushTop` applied only to fixed default-order pairs.
+  Now any section after a white section drops its desktop top padding (after Trusted by, only
+  Strategic Advisory, as before); Latest news gained `flushTop`. (2) Recent podcast + Locations
+  adjacent blended into one grey block: a white band (`h-12 md:h-16 xl:h-[100px]`, same as section padding) is inserted between
+  two grey sections. Default order renders as before. tsc + Prettier clean on
+  `home-page-view.tsx`; visual check by user.
+- 2026-12-10: User decision — grey-after-grey white band removed; adjacent grey sections render
+  as before. Only the white-section double-gap fix remains on `fix/home-section-spacing`.
