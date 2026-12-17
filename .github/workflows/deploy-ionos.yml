@@ -45,10 +45,16 @@
 # must fetch via the read-only Deploy key + SSH origin above — remote-git-checkout.sh
 # re-asserts that remote every deploy so private visibility does not break ship.
 #
-# Trigger: push annotated tag prod-yyyy.MM.n from branch main (see AGENTS.md).
-# AI agents: user "deploy" → next prod tag + short -m from recent commits + push
-# tag only. Root AGENTS.md is enough; gitignored automation/ is optional.
-# Optional: workflow_dispatch (manual).
+# Trigger: any push of a tag matching prod-* starts this workflow (person or AI).
+# Deployment format agents and people must push: annotated prod-yyyy.MM.n on main.
+# validate-prod-tag.sh rejects any other name after the workflow has started.
+# A push of branch main does not match tags: ['prod-*'] and does not deploy.
+# AI role: root AGENTS.md § Production deploy. Phrases deploy / deploy in prod /
+# deploy to prod / prod deploy / deploy it / trigger deploy / trigger deploy
+# workflow mean: check origin/main, then push the next annotated tag only.
+# That tag push is the GitHub Actions trigger. Do not use workflow_dispatch for
+# those phrases. gitignored automation/ is optional.
+# Optional manual path: workflow_dispatch.
 # Flow: validate → Gitleaks → snapshot backup → git checkout → write .env →
 #   network → disk mounts → backup refresh → build (live up) →
 #   app-candidate :3001 → nginx flip → cut over :3000 → prune unused (keep data).
@@ -57,6 +63,8 @@
 # =============================================================================
 name: Deploy IONOS
 
+# prod-* is the GitHub Actions deployment filter. Annotated prod-yyyy.MM.n is
+# the format this workflow accepts. Any matching tag push starts Deploy IONOS.
 on:
   workflow_dispatch:
   push:

@@ -158,10 +158,13 @@ Deploy packaging stays in **Dockerfiles**, **`docker-compose*.yml`**, and
 under gitignored `automation/` on some machines — they are **not** required to
 trigger a production release.
 
-Production release is an annotated tag `prod-yyyy.MM.n` from `main`. When an AI
-agent is asked to **deploy**, follow `AGENTS.md` § Production deploy: compare
-`origin/main` with the latest `prod-*` tag, and push the next tag only if existing
-database rows and media stay.
+Production release is an annotated tag `prod-yyyy.MM.n` from `main`. Pushing a
+tag that matches `prod-*` starts GitHub Actions workflow **Deploy IONOS**
+(`.github/workflows/deploy-ionos.yml`). Pushing `main` does not. When an AI
+agent is asked to **deploy**, **deploy in prod**, **deploy it**, or **trigger
+deploy**, follow the production deploy role in `AGENTS.md` § Production deploy:
+compare `origin/main` with the latest `prod-*` tag, and push the next annotated
+tag only if existing database rows and media stay. That tag push is the trigger.
 
 ## Scripts
 

@@ -34,11 +34,14 @@ Use `.env.example` for integration configuration; do not copy credentials into d
 - Preserve unrelated changes and persisted editor content. Keep diffs focused.
 - Apply SOLID, KISS, DRY and YAGNI proportionately; use existing framework patterns and components.
 - Do not invent tracker keys, team approvers, infrastructure, integration contracts or requirements.
-- Do not push, merge or deploy without user authorization. Phrases **deploy**,
-  **prod deploy**, **deploy it**, **trigger deploy**, or **trigger deploy workflow**
-  authorize the root AGENTS.md check of `origin/main` against the latest `prod-*`
-  tag and, only if existing rows and media stay, the annotated `prod-yyyy.MM.n`
-  tag + push — not arbitrary merges.
+- Do not push, merge or deploy without user authorization. The production deploy
+  role in root AGENTS.md § Production deploy treats **deploy**, **deploy in prod**,
+  **deploy to prod**, **prod deploy**, **deploy it**, **trigger deploy**, and
+  **trigger deploy workflow** as authorization to check `origin/main` against the
+  latest `prod-*` tag and, only if existing rows and media stay, push the
+  annotated `prod-yyyy.MM.n` tag. That tag push starts GitHub Actions **Deploy
+  IONOS** (`on.push.tags: ['prod-*']`). Pushing `main` does not. Those phrases
+  do not authorize arbitrary merges.
 - Maintain feature records throughout implementation; keep other requested documentation in
   its requested location. Existing work records
   remain historical context, not permission to override current code or root instructions.
@@ -144,19 +147,27 @@ associations. Production startup does not automatically apply all schema rollout
 
 ## Production deploy (AI agents)
 
-Canonical procedure lives in the repository-root `AGENTS.md` (§ Production deploy
-and § Deploy packaging boundary) and is **self-contained** — do not require
-gitignored `automation/` to trigger a release. Packaging belongs in Dockerfiles,
+This is the same standing role as repository-root `AGENTS.md` § Production
+deploy. Follow that section. Do not require gitignored `automation/`.
+
+**How GitHub Actions starts.** `.github/workflows/deploy-ionos.yml` (workflow
+name **Deploy IONOS**) runs on `push` of tags matching `prod-*`. The deployment
+format is an annotated tag `prod-yyyy.MM.n` on `main`. Any person or agent who
+pushes that tag starts the workflow. A push of branch `main` does not.
+
+**When the user asks.** Phrases **deploy**, **deploy in prod**, **deploy to
+prod**, **prod deploy**, **deploy it**, **trigger deploy**, and **trigger
+deploy workflow** mean: compare `origin/main` with the latest `prod-*` tag
+first. If that range would change existing database rows or media, stop. If it
+is clean, create the next annotated `prod-yyyy.MM.n` tag on `main` with a short
+`-m` from commits since the previous `prod-*` tag and `git push origin
+refs/tags/<tag>`. That push is the trigger. Do the push. Do not use
+`workflow_dispatch` for these phrases. Gitleaks runs only inside Deploy IONOS.
+Do not copy an old tag number from a note. Compute the next `prod-*` tag from
+`git fetch` and `git tag`. Packaging belongs in Dockerfiles,
 `docker-compose*.yml`, and `.github/workflows` / `.github/scripts` only — not in
-`src/`. If the user says deploy / prod deploy / deploy it / trigger deploy /
-trigger deploy workflow: compare `origin/main` with the latest `prod-*` tag
-first (root AGENTS.md). If that range would change existing database rows or
-media, stop. If it is clean, create the next annotated `prod-yyyy.MM.n` tag on
-`main` with a short `-m` from commits since the previous `prod-*` tag and push
-that tag so **Deploy IONOS** runs. Gitleaks runs only inside that workflow.
-Do not treat a bare push of `main` as a deploy. Do not copy an old tag number
-from a note. Compute the next `prod-*` tag from `git fetch` and `git tag`.
-Canonical remote: `unlockedventures/unlocked-ventures` (BrainStation-23 copy retired).
+`src/`. Canonical remote: `unlockedventures/unlocked-ventures` (BrainStation-23
+copy retired).
 
 ## Verification and delivery
 
