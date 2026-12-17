@@ -79,6 +79,7 @@ export interface Config {
     'success-badges': SuccessBadge;
     solutions: Solution;
     'trusted-logos': TrustedLogo;
+    videos: Video;
     'contact-messages': ContactMessage;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -99,6 +100,7 @@ export interface Config {
     'success-badges': SuccessBadgesSelect<false> | SuccessBadgesSelect<true>;
     solutions: SolutionsSelect<false> | SolutionsSelect<true>;
     'trusted-logos': TrustedLogosSelect<false> | TrustedLogosSelect<true>;
+    videos: VideosSelect<false> | VideosSelect<true>;
     'contact-messages': ContactMessagesSelect<false> | ContactMessagesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -132,6 +134,7 @@ export interface Config {
     contact: Contact;
     site: Site;
     'solution-sidebar': SolutionSidebar;
+    'youtube-page': YoutubePage;
   };
   globalsSelect: {
     about: AboutSelect<false> | AboutSelect<true>;
@@ -156,6 +159,7 @@ export interface Config {
     contact: ContactSelect<false> | ContactSelect<true>;
     site: SiteSelect<false> | SiteSelect<true>;
     'solution-sidebar': SolutionSidebarSelect<false> | SolutionSidebarSelect<true>;
+    'youtube-page': YoutubePageSelect<false> | YoutubePageSelect<true>;
   };
   locale: null;
   widgets: {
@@ -896,6 +900,47 @@ export interface TrustedLogo {
   createdAt: string;
 }
 /**
+ * YouTube and Vimeo videos shown on /youtube. Paste a link and save — the title fills in by itself when left empty. Drag rows to change the order on the site. Untick Published to hide a video.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "videos".
+ */
+export interface Video {
+  id: number;
+  _order?: string | null;
+  /**
+   * A YouTube or Vimeo address. Copy it from the browser bar or the Share button.
+   */
+  url: string;
+  /**
+   * Leave empty to use the title from YouTube or Vimeo.
+   */
+  title?: string | null;
+  /**
+   * Optional. A short line under the title.
+   */
+  description?: string | null;
+  /**
+   * Optional. Replaces the picture from YouTube or Vimeo on the video card.
+   */
+  thumbnail?: (number | null) | Media;
+  /**
+   * Untick to hide this video on the site.
+   */
+  published?: boolean | null;
+  /**
+   * Set from the link.
+   */
+  provider?: ('youtube' | 'vimeo') | null;
+  /**
+   * Set from the link.
+   */
+  videoId?: string | null;
+  thumbnailUrl?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Messages sent from the contact page. View only — editing is disabled.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -988,6 +1033,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'trusted-logos';
         value: number | TrustedLogo;
+      } | null)
+    | ({
+        relationTo: 'videos';
+        value: number | Video;
       } | null)
     | ({
         relationTo: 'contact-messages';
@@ -1435,6 +1484,23 @@ export interface TrustedLogosSelect<T extends boolean = true> {
   displayWidth?: T;
   displayHeight?: T;
   sortOrder?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "videos_select".
+ */
+export interface VideosSelect<T extends boolean = true> {
+  _order?: T;
+  url?: T;
+  title?: T;
+  description?: T;
+  thumbnail?: T;
+  published?: T;
+  provider?: T;
+  videoId?: T;
+  thumbnailUrl?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -2522,6 +2588,37 @@ export interface SolutionSidebar {
   createdAt?: string | null;
 }
 /**
+ * Heading and labels for /youtube. Add the videos in Videos. To show the page in the menu, add a YouTube item linking to /youtube in Header menu.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "youtube-page".
+ */
+export interface YoutubePage {
+  id: number;
+  /**
+   * Shown in the browser tab and search-result title.
+   */
+  metaTitle?: string | null;
+  /**
+   * One or two sentences search engines can show under the title.
+   */
+  metaDescription?: string | null;
+  homeLabel?: string | null;
+  homeHref?: string | null;
+  currentLabel?: string | null;
+  title?: string | null;
+  description?: string | null;
+  /**
+   * Read out by screen readers on each video card.
+   */
+  playLabel?: string | null;
+  closeLabel?: string | null;
+  seeMoreLabel?: string | null;
+  emptyLabel?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "about_select".
  */
@@ -3245,6 +3342,26 @@ export interface SolutionSidebarSelect<T extends boolean = true> {
         source?: T;
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "youtube-page_select".
+ */
+export interface YoutubePageSelect<T extends boolean = true> {
+  metaTitle?: T;
+  metaDescription?: T;
+  homeLabel?: T;
+  homeHref?: T;
+  currentLabel?: T;
+  title?: T;
+  description?: T;
+  playLabel?: T;
+  closeLabel?: T;
+  seeMoreLabel?: T;
+  emptyLabel?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

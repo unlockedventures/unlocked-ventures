@@ -1,4 +1,4 @@
-import type { Access, CollectionConfig, GlobalConfig, PayloadRequest } from 'payload'
+import type { Access, CollectionConfig, GlobalConfig, PayloadRequest, Where } from 'payload'
 import type { Permissions, Operation } from './resources'
 
 type Principal = {
@@ -60,16 +60,20 @@ export const permission =
   ({ req }) =>
     hasPermission(req, slug, operation)
 
-/** Anonymous content reads serve the public site; signed-in requests use their role. */
+/**
+ * Anonymous content reads serve the public site; signed-in requests use their role.
+ * A collection may narrow anonymous reads with `custom.publicReadWhere` (e.g. published only).
+ */
 export function collectionRBAC(config: CollectionConfig): CollectionConfig {
   if (config.slug === 'users' || config.slug === 'roles') return config
   const inbox = config.slug === 'contact-messages'
+  const publicRead: boolean | Where = (config.custom?.publicReadWhere as Where | undefined) ?? true
   return {
     ...config,
     access: {
       ...config.access,
       read: async ({ req }) =>
-        !req.user && !inbox ? true : hasPermission(req, config.slug, 'read'),
+        !req.user && !inbox ? publicRead : hasPermission(req, config.slug, 'read'),
       create: inbox ? () => false : permission(config.slug, 'create'),
       update: inbox ? () => false : permission(config.slug, 'update'),
       delete: inbox ? () => false : permission(config.slug, 'delete'),
