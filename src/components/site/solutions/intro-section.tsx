@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import Link from 'next/link'
+import { Breadcrumb } from '@/components/site/breadcrumb'
 
 export type ServiceIntroSectionProps = {
   breadcrumbs: readonly { label: string; href: string }[]
@@ -34,18 +34,7 @@ export function ServiceIntroSection({
           />
         ) : null}
         <div className="relative z-10 flex flex-col gap-6 xl:gap-10">
-          <p className="font-sans text-base leading-[22px] font-normal text-[#222222]">
-            {breadcrumbs.map((crumb, index) => (
-              <span key={crumb.href}>
-                {index > 0 ? <span aria-hidden="true"> / </span> : null}
-                <Link href={crumb.href} className="hover:text-[#1CACAE]">
-                  {crumb.label}
-                </Link>
-              </span>
-            ))}
-            <span aria-hidden="true"> / </span>
-            <span>{current}</span>
-          </p>
+          <Breadcrumb items={breadcrumbs} current={current} />
           <div className="flex flex-col gap-6">
             <h1 className="max-w-[40rem] font-sans text-[2rem] leading-[2.4rem] font-normal tracking-[-1px] text-[#33353F] sm:text-4xl sm:leading-[2.75rem] lg:text-5xl lg:leading-[56px]">
               {title}

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
 import type { CaseStudyDetail } from '@/data/get-case-study'
+import { Breadcrumb } from '@/components/site/breadcrumb'
 
 export function CaseStudyPageView({
   story,
@@ -13,17 +14,13 @@ export function CaseStudyPageView({
     <section className="bg-white">
       <div className="mx-auto w-full max-w-[1440px] px-4 pt-12 pb-16 sm:px-6 md:px-8 md:pt-16 md:pb-20 xl:px-14 xl:pt-20 xl:pb-[100px]">
         <div className="flex max-w-[820px] flex-col gap-8 md:gap-12">
-          <p className="font-sans text-base leading-[22px] font-normal text-[#222222]">
-            <Link href="/" className="hover:text-[#1CACAE]">
-              Home
-            </Link>
-            <span aria-hidden="true"> / </span>
-            <Link href="/our-successes" className="hover:text-[#1CACAE]">
-              {listingLabel}
-            </Link>
-            <span aria-hidden="true"> / </span>
-            <span>{story.title.replace(/\n/g, ' ')}</span>
-          </p>
+          <Breadcrumb
+            items={[
+              { label: 'Home', href: '/' },
+              { label: listingLabel, href: '/our-successes' },
+            ]}
+            current={story.title.replace(/\n/g, ' ')}
+          />
 
           <div className="flex flex-col gap-4">
             {story.category ? (

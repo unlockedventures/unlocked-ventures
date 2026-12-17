@@ -1,6 +1,5 @@
-import Link from 'next/link'
-
 import type { AboutContent } from '@/components/site/about/about-content'
+import { Breadcrumb } from '@/components/site/breadcrumb'
 
 export function AboutHero({
   content,
@@ -45,13 +44,10 @@ export function AboutHero({
         ) : null}
 
         <div className="relative z-10 px-4 pt-10 sm:px-6 md:px-8 md:pt-14 lg:px-12 xl:px-[156px] xl:pt-20">
-          <p className="font-sans text-sm leading-5 font-normal text-[#919191] md:text-base md:leading-[22px]">
-            <Link href={content.breadcrumbHomeHref} className="hover:text-[#33353F]">
-              {content.breadcrumbHomeLabel}
-            </Link>
-            <span aria-hidden="true"> / </span>
-            <span className="text-[#33353F]">{content.breadcrumbCurrent}</span>
-          </p>
+          <Breadcrumb
+            items={[{ label: content.breadcrumbHomeLabel, href: content.breadcrumbHomeHref }]}
+            current={content.breadcrumbCurrent}
+          />
           <div className="mt-6 flex max-w-[800px] flex-col gap-4 md:mt-10 xl:mt-12">
             <h1 className="font-sans text-[2rem] leading-[2.4rem] font-normal tracking-[-1px] text-[#33353F] sm:text-4xl sm:leading-[2.75rem] lg:text-5xl lg:leading-[56px]">
               {content.title}

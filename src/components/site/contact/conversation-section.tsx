@@ -1,7 +1,7 @@
 import Image from 'next/image'
-import Link from 'next/link'
 
 import type { ContactFormContent } from '@/components/site/contact/contact-form'
+import { Breadcrumb } from '@/components/site/breadcrumb'
 
 export type ContactCard = {
   label: string
@@ -57,16 +57,10 @@ export function ConversationSection({
         ) : null}
         <div className="relative z-10 flex w-full flex-col gap-12 px-4 pt-12 pb-16 sm:px-6 md:px-8 md:pt-16 lg:pt-20 lg:pb-20 xl:px-14 min-[1440px]:pb-[120px]!">
           <div className="flex max-w-[1128px] flex-col gap-8 md:gap-12">
-            <p className="font-sans text-base leading-[22px] font-normal text-[#222222] min-[1440px]:[text-box-edge:cap_alphabetic] min-[1440px]:[text-box-trim:trim-both]">
-              <Link
-                href={breadcrumbHomeHref}
-                className="hover:text-[#1CACAE] min-[1440px]:text-[#919191] min-[1440px]:hover:text-[#1CACAE]"
-              >
-                {breadcrumbHomeLabel}
-              </Link>
-              <span aria-hidden="true"> / </span>
-              <span>{breadcrumbCurrent}</span>
-            </p>
+            <Breadcrumb
+              items={[{ label: breadcrumbHomeLabel, href: breadcrumbHomeHref }]}
+              current={breadcrumbCurrent}
+            />
             <h1 className="max-w-[18ch] font-sans text-[2rem] leading-[2.4rem] font-normal tracking-[-1px] text-[#33353F] sm:text-4xl sm:leading-[2.75rem] lg:text-5xl lg:leading-[56px]">
               {title}
             </h1>

@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import type { CaseStudyCard } from '@/data/get-case-studies'
 import { cn } from '@/lib/utils'
 import { useCaseStudiesStore } from '@/stores/case-studies-store'
+import { Breadcrumb } from '@/components/site/breadcrumb'
 
 export type CaseStudiesListingCopy = {
   metaTitle: string
@@ -229,16 +230,10 @@ export function CaseStudiesListing({
     <div className="relative z-10 flex w-full flex-col gap-12 pt-12 md:pt-16 lg:pt-20 xl:gap-[72px]">
       <div className="flex flex-col items-start justify-between gap-8 px-4 sm:px-6 md:px-8 lg:flex-row lg:max-[1439px]:items-center lg:gap-12 xl:px-14 min-[1440px]:items-end">
         <div className="flex max-w-[740px] flex-col gap-8 md:gap-12">
-          <p className="font-sans text-base leading-[22px] font-normal text-[#222222]">
-            <Link href={copy.homeHref} className="text-[#222222] hover:text-[#1CACAE] min-[1440px]:text-[#919191]">
-              {copy.homeLabel}
-            </Link>
-            <span aria-hidden="true" className="min-[1440px]:text-[#919191]">
-              {' '}
-              /{' '}
-            </span>
-            <span>{copy.currentLabel}</span>
-          </p>
+          <Breadcrumb
+            items={[{ label: copy.homeLabel, href: copy.homeHref }]}
+            current={copy.currentLabel}
+          />
           <div className="flex flex-col gap-4">
             <h1 className="font-sans text-[2rem] leading-[2.4rem] font-normal tracking-[-1px] text-[#33353F] sm:text-4xl sm:leading-[2.75rem] lg:text-5xl lg:leading-[56px]">
               {copy.title}

@@ -1,10 +1,10 @@
 'use client'
 
-import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 
 import { Skeleton } from '@/components/ui/skeleton'
 import type { VideoCard, YoutubePageContent } from '@/data/get-youtube-page'
+import { Breadcrumb } from '@/components/site/breadcrumb'
 
 const PAGE_SIZE = 9
 const GRID_CLASS_NAME =
@@ -167,13 +167,10 @@ export function VideoGallery({ content }: { content: YoutubePageContent }) {
           className="pointer-events-none absolute top-0 right-0 hidden h-auto w-[min(48%,560px)] opacity-70 lg:block"
         />
         <div className="relative z-10 flex max-w-[800px] flex-col gap-4 px-4 pt-12 pb-12 sm:px-6 md:px-8 md:pt-16 md:pb-16 xl:px-14 xl:pt-20">
-          <p className="font-sans text-base leading-[22px] font-normal text-[#919191]">
-            <Link href={content.homeHref} className="hover:text-[#1CACAE]">
-              {content.homeLabel}
-            </Link>
-            <span aria-hidden="true"> / </span>
-            <span>{content.currentLabel}</span>
-          </p>
+          <Breadcrumb
+            items={[{ label: content.homeLabel, href: content.homeHref }]}
+            current={content.currentLabel}
+          />
           <h1 className="font-sans text-[2rem] leading-10 font-normal tracking-[-1px] text-[#33353F] sm:text-4xl sm:leading-[2.75rem] lg:text-5xl lg:leading-[56px]">
             {content.title}
           </h1>
