@@ -6,6 +6,7 @@ import { useMemo, useState } from 'react'
 import type { NewsPost } from '@/components/site/latest-news/latest-news-section'
 import { cn } from '@/lib/utils'
 import { useInsightsStore } from '@/stores/insights-store'
+import { Breadcrumb } from '@/components/site/breadcrumb'
 
 export type InsightsListingCopy = {
   metaTitle: string
@@ -247,19 +248,10 @@ export function InsightsListing({
         />
 
         <div className="relative z-10 flex max-w-[740px] flex-col gap-8 px-4 sm:px-6 md:gap-10 md:px-8 xl:px-14">
-          <p className="font-sans text-base leading-[22px] font-normal text-[#222222]">
-            <Link
-              href={copy.homeHref}
-              className="text-[#222222] hover:text-[#1CACAE] min-[1440px]:text-[#919191]"
-            >
-              {copy.homeLabel}
-            </Link>
-            <span aria-hidden="true" className="min-[1440px]:text-[#919191]">
-              {' '}
-              /{' '}
-            </span>
-            <span>{copy.currentLabel}</span>
-          </p>
+          <Breadcrumb
+            items={[{ label: copy.homeLabel, href: copy.homeHref }]}
+            current={copy.currentLabel}
+          />
           <div className="flex flex-col gap-4">
             <h1 className="font-sans text-[2rem] leading-[2.4rem] font-normal tracking-[-1px] text-[#33353F] sm:text-4xl sm:leading-[2.75rem] lg:text-5xl lg:leading-[56px]">
               {copy.title}

@@ -24,6 +24,7 @@ import { getStrategicAdvisory } from '@/data/get-strategic-advisory'
 import { getStrategicGrowth } from '@/data/get-strategic-growth'
 import { getSuccessStories } from '@/data/get-success-stories'
 import { getTrustedBy } from '@/data/get-trusted-by'
+import { getYoutubePage } from '@/data/get-youtube-page'
 import type { SiteResource } from '@/lib/query/keys'
 import { siteKeys } from '@/lib/query/keys'
 
@@ -53,6 +54,7 @@ export const siteLoaders: Record<SiteResource, Loader> = {
   'news-posts': getNewsPosts,
   'podcast-listing': getPodcastListing,
   'podcast-page': getPodcastPage,
+  'youtube-page': getYoutubePage,
   'strategic-growth': getStrategicGrowth,
   'solution-sidebar': getSolutionSidebar,
   'error-content': getErrorContent,
@@ -82,6 +84,7 @@ export const siteResourceKeys: Record<SiteResource, readonly unknown[]> = {
   'news-posts': siteKeys.newsPosts(),
   'podcast-listing': siteKeys.podcastListing(),
   'podcast-page': siteKeys.podcastPage(),
+  'youtube-page': siteKeys.youtubePage(),
   'strategic-growth': siteKeys.strategicGrowth(),
   'solution-sidebar': siteKeys.solutionSidebar(),
   'error-content': siteKeys.errorContent(),

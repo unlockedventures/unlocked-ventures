@@ -5,6 +5,7 @@ import Link from 'next/link'
 
 import { EpisodeBrief } from '@/components/site/podcast/episode-brief'
 import { EpisodePlayer } from '@/components/site/podcast/episode-player'
+import { Breadcrumb } from '@/components/site/breadcrumb'
 
 export type PodcastPageContent = {
   breadcrumbHomeLabel: string
@@ -126,17 +127,13 @@ export function PodcastPage({ content }: { content: PodcastPageContent }) {
   return (
     <div className="bg-white">
       <div className="mx-auto w-full max-w-[1440px] px-4 pt-8 pb-4 sm:px-6 md:px-8 md:pt-10 xl:px-14 xl:pt-12">
-        <p className="font-sans text-sm leading-5 font-normal text-[#696969]">
-          <Link href={content.breadcrumbHomeHref} className="hover:text-[#171616]">
-            {content.breadcrumbHomeLabel}
-          </Link>
-          <span aria-hidden="true"> / </span>
-          <Link href={content.breadcrumbPodcastHref} className="hover:text-[#171616]">
-            {content.breadcrumbPodcastLabel}
-          </Link>
-          <span aria-hidden="true"> / </span>
-          <span className="text-[#171616]">{content.title}</span>
-        </p>
+        <Breadcrumb
+          items={[
+            { label: content.breadcrumbHomeLabel, href: content.breadcrumbHomeHref },
+            { label: content.breadcrumbPodcastLabel, href: content.breadcrumbPodcastHref },
+          ]}
+          current={content.title}
+        />
 
         {content.category ? (
           <p className="mt-6 inline-flex w-fit items-center bg-[#F3F4F9] px-2.5 py-1 font-sans text-[11px] leading-4 font-medium tracking-[0.08em] text-[#33353F] uppercase">

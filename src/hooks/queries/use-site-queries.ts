@@ -25,6 +25,7 @@ import type { NavigationData } from '@/data/get-navigation'
 import type { SiteContent } from '@/data/get-site'
 import type { SolutionContent } from '@/data/get-solution'
 import type { StrategicGrowthContent } from '@/data/get-strategic-growth'
+import type { YoutubePageContent } from '@/data/get-youtube-page'
 import type { HomeSectionKey } from '@/lib/home-sections'
 import { fetchSiteResource, fetchSolution } from '@/lib/query/fetchers'
 import { siteKeys } from '@/lib/query/keys'
@@ -194,6 +195,13 @@ export function usePodcastPage() {
   return useQuery({
     queryKey: siteKeys.podcastPage(),
     queryFn: () => fetchSiteResource<PodcastPageContent | null>('podcast-page'),
+  })
+}
+
+export function useYoutubePage() {
+  return useQuery({
+    queryKey: siteKeys.youtubePage(),
+    queryFn: () => fetchSiteResource<YoutubePageContent>('youtube-page'),
   })
 }
 

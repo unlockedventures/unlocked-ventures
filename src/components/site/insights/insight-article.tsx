@@ -1,5 +1,3 @@
-import Link from 'next/link'
-
 import type { InsightsListingCopy } from '@/components/site/insights/insights-listing'
 import { InsightMetaBar } from '@/components/site/insights/insight-meta-bar'
 import { InsightRelated } from '@/components/site/insights/insight-related'
@@ -7,6 +5,7 @@ import { InsightShare } from '@/components/site/insights/insight-share'
 import { InsightToc } from '@/components/site/insights/insight-toc'
 import type { NewsPostDetail } from '@/data/get-news-post'
 import { absoluteUrl } from '@/lib/site-url'
+import { Breadcrumb } from '@/components/site/breadcrumb'
 
 export function InsightArticle({
   post,
@@ -25,23 +24,13 @@ export function InsightArticle({
     <article className="relative isolate flex w-full flex-col items-center bg-white p-0">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center px-4 pt-12 pb-16 sm:px-6 md:px-8 md:pt-16 md:pb-20 xl:px-14 xl:pt-20 xl:pb-24">
         <div className="flex w-full max-w-[820px] flex-col gap-6 self-start md:gap-8">
-          <p className="font-sans text-base leading-[22px] font-normal text-[#222222]">
-            <Link href={copy.homeHref} className="hover:text-[#1CACAE] min-[1440px]:text-[#919191]">
-              {copy.homeLabel}
-            </Link>
-            <span aria-hidden="true" className="min-[1440px]:text-[#919191]">
-              {' '}
-              /{' '}
-            </span>
-            <Link href="/insights" className="hover:text-[#1CACAE] min-[1440px]:text-[#919191]">
-              {copy.currentLabel}
-            </Link>
-            <span aria-hidden="true" className="min-[1440px]:text-[#919191]">
-              {' '}
-              /{' '}
-            </span>
-            <span>{crumbTitle}</span>
-          </p>
+          <Breadcrumb
+            items={[
+              { label: copy.homeLabel, href: copy.homeHref },
+              { label: copy.currentLabel, href: '/insights' },
+            ]}
+            current={crumbTitle}
+          />
 
           <h1 className="font-sans text-[2rem] leading-[2.4rem] font-normal tracking-[-1px] text-[#33353F] sm:text-4xl sm:leading-[2.75rem] lg:text-5xl lg:leading-[56px]">
             {post.title}

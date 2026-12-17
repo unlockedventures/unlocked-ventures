@@ -125,6 +125,7 @@ export function buildAdminNav(sections: AdminSection[]): AdminNavItem[] {
   for (const label of [
     adminGroups.podcast,
     adminGroups.news,
+    adminGroups.videos,
     adminGroups.successStories,
     adminGroups.solutions,
   ] as const) {
@@ -161,6 +162,7 @@ export function buildAdminNav(sections: AdminSection[]): AdminNavItem[] {
       section.label === adminGroups.pages ||
       section.label === adminGroups.podcast ||
       section.label === adminGroups.news ||
+      section.label === adminGroups.videos ||
       section.label === adminGroups.successStories ||
       section.label === adminGroups.solutions ||
       section.label === adminGroups.dynamicZone

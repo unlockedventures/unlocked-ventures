@@ -6,6 +6,7 @@ import { createPortal } from 'react-dom'
 
 import { Skeleton } from '@/components/ui/skeleton'
 import { cn } from '@/lib/utils'
+import { Breadcrumb } from '@/components/site/breadcrumb'
 
 const PAGE_SIZE = 9
 /** Opacity-only crossfade — no layout swap mid-transition. */
@@ -473,13 +474,10 @@ export function PodcastListing({ copy }: { copy: PodcastListingCopy }) {
 
         <div className="relative z-10 flex flex-col gap-12 px-4 pt-12 sm:px-6 md:gap-[48px] md:px-8 md:pt-16 xl:px-14 xl:pt-20">
           <div className="flex max-w-[800px] flex-col gap-4 md:gap-4">
-            <p className="font-sans text-base leading-[22px] font-normal text-[#919191]">
-              <Link href={copy.homeHref} className="hover:text-[#1CACAE]">
-                {copy.homeLabel}
-              </Link>
-              <span aria-hidden="true"> / </span>
-              <span className="text-[#919191]">{copy.currentLabel}</span>
-            </p>
+            <Breadcrumb
+              items={[{ label: copy.homeLabel, href: copy.homeHref }]}
+              current={copy.currentLabel}
+            />
             <div className="flex flex-col gap-4">
               <h1 className="font-sans text-[2rem] leading-10 font-normal tracking-[-1px] text-[#33353F] sm:text-4xl sm:leading-[2.75rem] lg:text-5xl lg:leading-[56px]">
                 {copy.title}

@@ -23,6 +23,7 @@ import { PodcastEpisodes } from './collections/PodcastEpisodes'
 import { Solutions } from './collections/Solutions'
 import { TrustedLogos } from './collections/TrustedLogos'
 import { Users } from './collections/Users'
+import { Videos } from './collections/Videos'
 import { Roles } from './collections/Roles'
 import { collectionRBAC, globalRBAC } from './access/rbac'
 import { Media } from './collections/Media'
@@ -65,6 +66,7 @@ import { StrategicAdvisory } from './globals/StrategicAdvisory'
 import { Site } from './globals/Site'
 import { SolutionSidebar } from './globals/SolutionSidebar'
 import { SuccessStories } from './globals/SuccessStories'
+import { YoutubePage } from './globals/YoutubePage'
 import { dashboardStatsHandler } from './endpoints/dashboard-stats'
 import { homeMenuSourcesHandler } from './endpoints/home-menu-sources'
 
@@ -103,6 +105,7 @@ export default buildConfig({
     SuccessBadges,
     Solutions,
     TrustedLogos,
+    Videos,
     ContactMessages,
   ].map(collectionRBAC),
   email: process.env.SMTP_HOST
@@ -147,6 +150,7 @@ export default buildConfig({
     Contact,
     Site,
     SolutionSidebar,
+    YoutubePage,
   ].map(globalRBAC),
   onInit: async (payload) => {
     const seeds: { name: string; run: () => Promise<void> }[] = [
