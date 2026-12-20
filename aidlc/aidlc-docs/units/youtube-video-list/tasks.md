@@ -54,3 +54,15 @@ Project: Unlocked Ventures
   have no `_order` until dragged once.
 - After deploy: grant **Videos** and **YouTube page** to non-super-admin roles, then add a
   **YouTube** item linking to `/youtube` in Header menu.
+
+### 2026-12-18 — Claude Code (player modal fix, branch `fix/youtube-video-dialog`)
+
+- Bug seen on production `/youtube`: on a short viewport the modal grew taller than the screen,
+  the `<dialog>` showed its own scrollbar, the close button scrolled away, and the page behind
+  still scrolled.
+- Fix in `src/components/site/youtube/video-gallery.tsx`: modal width is
+  `min(100vw - 2rem, 1100px, (100dvh - 52px - 2rem) * 16/9)`, so the 16:9 player and its 52px
+  header always fit; `max-h-none overflow-hidden`; the title truncates to one line; page scroll is
+  locked on `<html>` while a video is open and restored on close.
+- Checks: Prettier clean; `tsc --noEmit` shows no errors in this file; Tailwind compiles the new
+  width class to the expected CSS. Not checked in a browser.

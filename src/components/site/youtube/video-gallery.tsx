@@ -98,6 +98,16 @@ function VideoDialog({
     if (!video && dialog.open) dialog.close()
   }, [video])
 
+  useEffect(() => {
+    if (!video) return
+    const root = document.documentElement
+    const previous = root.style.overflow
+    root.style.overflow = 'hidden'
+    return () => {
+      root.style.overflow = previous
+    }
+  }, [video])
+
   return (
     <dialog
       ref={dialogRef}
@@ -107,12 +117,12 @@ function VideoDialog({
         // A click on the backdrop lands on the dialog element itself.
         if (event.target === event.currentTarget) event.currentTarget.close()
       }}
-      className="m-auto w-[min(100vw-2rem,1100px)] max-w-none bg-transparent p-0 backdrop:bg-black/80"
+      className="m-auto max-h-none w-[min(100vw_-_2rem,1100px,calc((100dvh_-_52px_-_2rem)*16/9))] max-w-none overflow-hidden bg-transparent p-0 backdrop:bg-black/80"
     >
       {video ? (
         <div className="flex flex-col gap-3">
-          <div className="flex items-start justify-between gap-4">
-            <h2 className="font-sans text-base leading-6 font-semibold text-white md:text-lg">
+          <div className="flex items-center justify-between gap-4">
+            <h2 className="min-w-0 truncate font-sans text-base leading-6 font-semibold text-white md:text-lg">
               {video.title}
             </h2>
             <button
