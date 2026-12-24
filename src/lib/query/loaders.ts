@@ -12,6 +12,7 @@ import { getHomeSections } from '@/data/get-home-sections'
 import { getInsights } from '@/data/get-insights'
 import { getLatestNews } from '@/data/get-latest-news'
 import { getLocations } from '@/data/get-locations'
+import { getLinkedinPage } from '@/data/get-linkedin-page'
 import { getNavigation } from '@/data/get-navigation'
 import { getNewsPosts } from '@/data/get-news-posts'
 import { getOurSuccesses } from '@/data/get-our-successes'
@@ -55,6 +56,7 @@ export const siteLoaders: Record<SiteResource, Loader> = {
   'podcast-listing': getPodcastListing,
   'podcast-page': getPodcastPage,
   'youtube-page': getYoutubePage,
+  'linkedin-page': getLinkedinPage,
   'strategic-growth': getStrategicGrowth,
   'solution-sidebar': getSolutionSidebar,
   'error-content': getErrorContent,
@@ -85,6 +87,7 @@ export const siteResourceKeys: Record<SiteResource, readonly unknown[]> = {
   'podcast-listing': siteKeys.podcastListing(),
   'podcast-page': siteKeys.podcastPage(),
   'youtube-page': siteKeys.youtubePage(),
+  'linkedin-page': siteKeys.linkedinPage(),
   'strategic-growth': siteKeys.strategicGrowth(),
   'solution-sidebar': siteKeys.solutionSidebar(),
   'error-content': siteKeys.errorContent(),

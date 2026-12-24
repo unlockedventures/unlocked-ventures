@@ -60,12 +60,14 @@ export const permission =
   ({ req }) =>
     hasPermission(req, slug, operation)
 
+const ownAccessPolicy = new Set(['users', 'roles', 'linkedin-accounts', 'linkedin-deliveries'])
+
 /**
  * Anonymous content reads serve the public site; signed-in requests use their role.
  * A collection may narrow anonymous reads with `custom.publicReadWhere` (e.g. published only).
  */
 export function collectionRBAC(config: CollectionConfig): CollectionConfig {
-  if (config.slug === 'users' || config.slug === 'roles') return config
+  if (ownAccessPolicy.has(config.slug)) return config
   const inbox = config.slug === 'contact-messages'
   const publicRead: boolean | Where = (config.custom?.publicReadWhere as Where | undefined) ?? true
   return {
