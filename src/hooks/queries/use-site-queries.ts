@@ -21,6 +21,7 @@ import type { SuccessStoriesSectionProps } from '@/components/site/success-stori
 import type { TrustedBySectionProps } from '@/components/site/trusted-by/trusted-by-section'
 import type { CaseStudyCard } from '@/data/get-case-studies'
 import type { HeaderData } from '@/data/get-header'
+import type { LinkedinPageContent } from '@/data/get-linkedin-page'
 import type { NavigationData } from '@/data/get-navigation'
 import type { SiteContent } from '@/data/get-site'
 import type { SolutionContent } from '@/data/get-solution'
@@ -202,6 +203,13 @@ export function useYoutubePage() {
   return useQuery({
     queryKey: siteKeys.youtubePage(),
     queryFn: () => fetchSiteResource<YoutubePageContent>('youtube-page'),
+  })
+}
+
+export function useLinkedinPage() {
+  return useQuery({
+    queryKey: siteKeys.linkedinPage(),
+    queryFn: () => fetchSiteResource<LinkedinPageContent>('linkedin-page'),
   })
 }
 

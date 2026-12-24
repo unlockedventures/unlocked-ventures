@@ -80,6 +80,9 @@ export interface Config {
     solutions: Solution;
     'trusted-logos': TrustedLogo;
     videos: Video;
+    'linkedin-posts': LinkedinPost;
+    'linkedin-accounts': LinkedinAccount;
+    'linkedin-deliveries': LinkedinDelivery;
     'contact-messages': ContactMessage;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -101,6 +104,9 @@ export interface Config {
     solutions: SolutionsSelect<false> | SolutionsSelect<true>;
     'trusted-logos': TrustedLogosSelect<false> | TrustedLogosSelect<true>;
     videos: VideosSelect<false> | VideosSelect<true>;
+    'linkedin-posts': LinkedinPostsSelect<false> | LinkedinPostsSelect<true>;
+    'linkedin-accounts': LinkedinAccountsSelect<false> | LinkedinAccountsSelect<true>;
+    'linkedin-deliveries': LinkedinDeliveriesSelect<false> | LinkedinDeliveriesSelect<true>;
     'contact-messages': ContactMessagesSelect<false> | ContactMessagesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -135,6 +141,7 @@ export interface Config {
     site: Site;
     'solution-sidebar': SolutionSidebar;
     'youtube-page': YoutubePage;
+    'linkedin-page': LinkedinPage;
   };
   globalsSelect: {
     about: AboutSelect<false> | AboutSelect<true>;
@@ -160,6 +167,7 @@ export interface Config {
     site: SiteSelect<false> | SiteSelect<true>;
     'solution-sidebar': SolutionSidebarSelect<false> | SolutionSidebarSelect<true>;
     'youtube-page': YoutubePageSelect<false> | YoutubePageSelect<true>;
+    'linkedin-page': LinkedinPageSelect<false> | LinkedinPageSelect<true>;
   };
   locale: null;
   widgets: {
@@ -940,6 +948,57 @@ export interface Video {
   updatedAt: string;
   createdAt: string;
 }
+export interface LinkedinPost {
+  id: number;
+  kind: 'written' | 'embed';
+  text?: string | null;
+  attachment?: ('none' | 'images' | 'article') | null;
+  images?: (number | Media)[] | null;
+  articleUrl?: string | null;
+  articleTitle?: string | null;
+  articleDescription?: string | null;
+  articleImage?: (number | null) | Media;
+  share?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+ 
+  linkedinUrl?: string | null;
+  title?: string | null;
+  postedAt?: string | null;
+  published?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+export interface LinkedinAccount {
+  id: number;
+  name: string;
+  owner?: (number | null) | User;
+  expiresAt: string;
+  memberId: string;
+  accessToken: string;
+  updatedAt: string;
+  createdAt: string;
+}
+export interface LinkedinDelivery {
+  id: number;
+  key: string;
+  post?: (number | null) | LinkedinPost;
+  memberId: string;
+  accountName: string;
+  attempt: number;
+  visibility: 'PUBLIC' | 'CONNECTIONS';
+  status: 'sending' | 'published' | 'failed' | 'check';
+  urn?: string | null;
+  error?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
 /**
  * Messages sent from the contact page. View only — editing is disabled.
  *
@@ -1037,6 +1096,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'videos';
         value: number | Video;
+      } | null)
+    | ({
+        relationTo: 'linkedin-posts';
+        value: number | LinkedinPost;
       } | null)
     | ({
         relationTo: 'contact-messages';
@@ -1501,6 +1564,45 @@ export interface VideosSelect<T extends boolean = true> {
   provider?: T;
   videoId?: T;
   thumbnailUrl?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+export interface LinkedinPostsSelect<T extends boolean = true> {
+  kind?: T;
+  text?: T;
+  attachment?: T;
+  images?: T;
+  articleUrl?: T;
+  articleTitle?: T;
+  articleDescription?: T;
+  articleImage?: T;
+  share?: T;
+  linkedinUrl?: T;
+  title?: T;
+  postedAt?: T;
+  published?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+export interface LinkedinAccountsSelect<T extends boolean = true> {
+  name?: T;
+  owner?: T;
+  expiresAt?: T;
+  memberId?: T;
+  accessToken?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+export interface LinkedinDeliveriesSelect<T extends boolean = true> {
+  key?: T;
+  post?: T;
+  memberId?: T;
+  accountName?: T;
+  attempt?: T;
+  visibility?: T;
+  status?: T;
+  urn?: T;
+  error?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -2619,6 +2721,36 @@ export interface YoutubePage {
   createdAt?: string | null;
 }
 /**
+ * Heading and labels for /linkedin. Add the posts in LinkedIn posts. To show the page in the menu, add a LinkedIn item linking to /linkedin in Header menu.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "linkedin-page".
+ */
+export interface LinkedinPage {
+  id: number;
+  /**
+   * Shown in the browser tab and search-result title.
+   */
+  metaTitle?: string | null;
+  /**
+   * One or two sentences search engines can show under the title.
+   */
+  metaDescription?: string | null;
+  homeLabel?: string | null;
+  homeHref?: string | null;
+  currentLabel?: string | null;
+  title?: string | null;
+  description?: string | null;
+  authorLabel?: string | null;
+  readMoreLabel?: string | null;
+  readLessLabel?: string | null;
+  viewLabel?: string | null;
+  seeMoreLabel?: string | null;
+  emptyLabel?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "about_select".
  */
@@ -3360,6 +3492,28 @@ export interface YoutubePageSelect<T extends boolean = true> {
   description?: T;
   playLabel?: T;
   closeLabel?: T;
+  seeMoreLabel?: T;
+  emptyLabel?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "linkedin-page_select".
+ */
+export interface LinkedinPageSelect<T extends boolean = true> {
+  metaTitle?: T;
+  metaDescription?: T;
+  homeLabel?: T;
+  homeHref?: T;
+  currentLabel?: T;
+  title?: T;
+  description?: T;
+  authorLabel?: T;
+  readMoreLabel?: T;
+  readLessLabel?: T;
+  viewLabel?: T;
   seeMoreLabel?: T;
   emptyLabel?: T;
   updatedAt?: T;

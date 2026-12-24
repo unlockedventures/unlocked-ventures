@@ -20,6 +20,7 @@ const STATIC_ROUTES: Entry[] = [
   { path: '/contact', changefreq: 'monthly', priority: 0.7 },
   { path: '/podcast', changefreq: 'weekly', priority: 0.9 },
   { path: '/youtube', changefreq: 'weekly', priority: 0.8 },
+  { path: '/linkedin', changefreq: 'weekly', priority: 0.8 },
   { path: '/insights', changefreq: 'weekly', priority: 0.8 },
   { path: '/our-successes', changefreq: 'weekly', priority: 0.8 },
 ]

@@ -51,7 +51,7 @@ function applySecurityHeaders(request: NextRequest, response: NextResponse) {
         "font-src 'self' data:",
         "connect-src 'self' https:",
         "media-src 'self' blob: https:",
-        "frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com",
+        "frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com https://www.linkedin.com",
         "frame-ancestors 'self'",
         "base-uri 'self'",
         "form-action 'self'",

@@ -11,6 +11,7 @@ export const permissionResources = [
   { slug: 'solutions', label: 'Solutions', kind: 'collection' },
   { slug: 'trusted-logos', label: 'Trusted logos', kind: 'collection' },
   { slug: 'videos', label: 'Videos', kind: 'collection' },
+  { slug: 'linkedin-posts', label: 'LinkedIn posts', kind: 'collection' },
   { slug: 'contact-messages', label: 'Contact messages (read only)', kind: 'inbox' },
   ...[
     ['about', 'About'],
@@ -32,6 +33,7 @@ export const permissionResources = [
     ['podcast-listing', 'Podcast listing'],
     ['podcast-page', 'Podcast page'],
     ['youtube-page', 'YouTube page'],
+    ['linkedin-page', 'LinkedIn page'],
     ['trusted-by', 'Trusted by'],
     ['contact', 'Contact'],
     ['solution-sidebar', 'Solution page sidebar'],
