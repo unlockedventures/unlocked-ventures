@@ -24,6 +24,9 @@ import { Solutions } from './collections/Solutions'
 import { TrustedLogos } from './collections/TrustedLogos'
 import { Users } from './collections/Users'
 import { Videos } from './collections/Videos'
+import { LinkedinAccounts } from './collections/LinkedinAccounts'
+import { LinkedinDeliveries } from './collections/LinkedinDeliveries'
+import { LinkedinPosts } from './collections/LinkedinPosts'
 import { Roles } from './collections/Roles'
 import { collectionRBAC, globalRBAC } from './access/rbac'
 import { Media } from './collections/Media'
@@ -67,8 +70,11 @@ import { Site } from './globals/Site'
 import { SolutionSidebar } from './globals/SolutionSidebar'
 import { SuccessStories } from './globals/SuccessStories'
 import { YoutubePage } from './globals/YoutubePage'
+import { LinkedinPage } from './globals/LinkedinPage'
 import { dashboardStatsHandler } from './endpoints/dashboard-stats'
 import { homeMenuSourcesHandler } from './endpoints/home-menu-sources'
+import { callbackHandler, connectHandler } from './linkedin/connect'
+import { shareStateHandler } from './linkedin/share'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -106,6 +112,9 @@ export default buildConfig({
     Solutions,
     TrustedLogos,
     Videos,
+    LinkedinPosts,
+    LinkedinAccounts,
+    LinkedinDeliveries,
     ContactMessages,
   ].map(collectionRBAC),
   email: process.env.SMTP_HOST
@@ -151,6 +160,7 @@ export default buildConfig({
     Site,
     SolutionSidebar,
     YoutubePage,
+    LinkedinPage,
   ].map(globalRBAC),
   onInit: async (payload) => {
     const seeds: { name: string; run: () => Promise<void> }[] = [
@@ -214,5 +224,8 @@ export default buildConfig({
       method: 'get',
       handler: dashboardStatsHandler,
     },
+    { path: '/linkedin/connect', method: 'get', handler: connectHandler },
+    { path: '/linkedin/callback', method: 'get', handler: callbackHandler },
+    { path: '/linkedin/share', method: 'get', handler: shareStateHandler },
   ],
 })

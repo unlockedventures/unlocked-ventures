@@ -42,6 +42,8 @@ import { RelationshipFeatureClient as RelationshipFeatureClient_e70f5e05f09f93e0
 import { BlockquoteFeatureClient as BlockquoteFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { HorizontalRuleFeatureClient as HorizontalRuleFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { InlineToolbarFeatureClient as InlineToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
+import { LinkedinShareField as LinkedinShareField_9d1c7dd23a9d21ba8851c8f3e87fc52e } from '@/components/admin/linkedin-share-field'
+import { LinkedinConnect as LinkedinConnect_f7de6e7739379adae1f3f8c7fb734c89 } from '@/components/admin/linkedin-connect'
 import { HomeSectionRowLabel as HomeSectionRowLabel_dcb852d2469835c67a45e60dc21a5bc9 } from '@/components/admin/home-section-row-label'
 import { HomeMenuSourceField as HomeMenuSourceField_7dcb0d78fe43d7f3d75304a0c517a579 } from '@/components/admin/home-menu-source-field'
 import { HomeMenuGroupField as HomeMenuGroupField_7dcb0d78fe43d7f3d75304a0c517a579 } from '@/components/admin/home-menu-source-field'
@@ -101,6 +103,8 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#BlockquoteFeatureClient": BlockquoteFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#HorizontalRuleFeatureClient": HorizontalRuleFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#InlineToolbarFeatureClient": InlineToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
+  "@/components/admin/linkedin-share-field#LinkedinShareField": LinkedinShareField_9d1c7dd23a9d21ba8851c8f3e87fc52e,
+  "@/components/admin/linkedin-connect#LinkedinConnect": LinkedinConnect_f7de6e7739379adae1f3f8c7fb734c89,
   "@/components/admin/home-section-row-label#HomeSectionRowLabel": HomeSectionRowLabel_dcb852d2469835c67a45e60dc21a5bc9,
   "@/components/admin/home-menu-source-field#HomeMenuSourceField": HomeMenuSourceField_7dcb0d78fe43d7f3d75304a0c517a579,
   "@/components/admin/home-menu-source-field#HomeMenuGroupField": HomeMenuGroupField_7dcb0d78fe43d7f3d75304a0c517a579,

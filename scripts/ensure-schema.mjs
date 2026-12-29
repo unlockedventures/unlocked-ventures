@@ -78,6 +78,7 @@ const sqlFiles = [
   join(__dirname, 'ensure-solution-sidebar.sql'),
   join(__dirname, 'ensure-home-sections.sql'),
   join(__dirname, 'ensure-videos.sql'),
+  join(__dirname, 'ensure-linkedin-posts.sql'),
 ]
 const client = new pg.Client({ connectionString: databaseUrl })
 

@@ -24,6 +24,7 @@ export const siteKeys = {
   podcastListing: () => [...siteKeys.all, 'podcast-listing'] as const,
   podcastPage: () => [...siteKeys.all, 'podcast-page'] as const,
   youtubePage: () => [...siteKeys.all, 'youtube-page'] as const,
+  linkedinPage: () => [...siteKeys.all, 'linkedin-page'] as const,
   strategicGrowth: () => [...siteKeys.all, 'strategic-growth'] as const,
   solution: (slug: string) => [...siteKeys.all, 'solution', slug] as const,
   solutionSidebar: () => [...siteKeys.all, 'solution-sidebar'] as const,
@@ -55,6 +56,7 @@ export type SiteResource =
   | 'podcast-listing'
   | 'podcast-page'
   | 'youtube-page'
+  | 'linkedin-page'
   | 'strategic-growth'
   | 'solution-sidebar'
   | 'error-content'
