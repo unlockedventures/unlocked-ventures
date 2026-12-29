@@ -337,6 +337,13 @@ pipe a response body into grep in `remote-compose-up.sh` or `site-health.sh`.
 the VPS. It also runs on pull requests and on `main`. Unit:
 `aidlc/aidlc-docs/units/deploy-edge-health-probe/`.
 
+## Deploy secret scan (2026-12-29)
+
+`prod-2026.12.9` stopped at Gitleaks, before the VPS was contacted: LinkedIn type
+names matched `linkedin-client-secret`. `.gitleaksignore` lists only those five
+verified fingerprints. Run the scan before tagging when a range adds code. Add an
+entry only after reading the flagged line; do not disable a rule or a path.
+
 ## Local safety archives (2026-12-03)
 
 Live CMS data is the VPS bind mounts. Local copies under gitignored

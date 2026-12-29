@@ -1,0 +1,6 @@
+# Verified false positives (29 Dec 2026): LinkedIn type names matched by linkedin-client-secret.
+6425c7f9b93f5de1d6e5167dc8532ceff46459a7:src/collections/LinkedinDeliveries.ts:linkedin-client-secret:3
+6425c7f9b93f5de1d6e5167dc8532ceff46459a7:src/payload-types.ts:linkedin-client-secret:85
+6425c7f9b93f5de1d6e5167dc8532ceff46459a7:src/data/get-linkedin-page.ts:linkedin-client-secret:25
+6425c7f9b93f5de1d6e5167dc8532ceff46459a7:src/collections/LinkedinPosts.ts:linkedin-client-secret:39
+6425c7f9b93f5de1d6e5167dc8532ceff46459a7:src/collections/LinkedinAccounts.ts:linkedin-client-secret:14
