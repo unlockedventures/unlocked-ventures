@@ -96,6 +96,10 @@ openssl rand -hex 32
 
 - `GEMINI_API_KEY` — required for AI/podcast generation features.
 - `NEXT_PUBLIC_SERVER_URL` — default `http://localhost:3000` for local work.
+- `LINKEDIN_CLIENT_ID`, `LINKEDIN_CLIENT_SECRET`, `LINKEDIN_REDIRECT_URI` and
+  `LINKEDIN_TOKEN_KEY` — optional. Set all four to connect a LinkedIn profile and
+  post from the admin. Local redirect:
+  `http://localhost:3000/api/linkedin/callback`.
 
 `.env` stays on your machine. Do not commit it. You do **not** need GitHub Actions
 secrets (`IONOS_*`, etc.) to develop locally — those are for production deploys only.

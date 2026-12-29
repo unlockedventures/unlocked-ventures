@@ -48,22 +48,23 @@ Use `.env.example` for integration configuration; do not copy credentials into d
 
 ## Code and content map
 
-| Path                                               | Responsibility                                                                                           |
-| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `src/payload.config.ts`                            | Collections, globals, admin views, adapters, endpoints and startup seeds                                 |
-| `src/app/(frontend)/`                              | Public pages, layouts, styling and public API routes                                                     |
-| `src/app/(payload)/`                               | Payload admin/API integration and generated admin import map                                             |
-| `src/collections/`                                 | Users, roles, media, awards, news, podcasts, case studies, badges, solutions, logos and contact messages |
-| `src/globals/`                                     | Page and section content, navigation, header, footer and site settings                                   |
-| `src/components/site/`, `src/data/get-*.ts`        | Public rendering and content loaders                                                                     |
-| `src/components/admin/`, `src/admin/`              | Admin controls, organization and editor guidance                                                         |
-| `src/components/ui/`, `src/blocks/`, `src/fields/` | Shared UI primitives and content/field definitions                                                       |
-| `src/access/`, `src/endpoints/`                    | RBAC policies, resource permissions and custom endpoints                                                 |
-| `src/pipeline/`, `src/studio/`                     | Podcast generation workflows and studio services                                                         |
-| `src/data/`                                        | Content loaders, seeds and data backfills                                                                |
-| `src/migrations/`, `scripts/ensure-*.sql`          | Migrations and additive database compatibility                                                           |
-| `tests/int/`, `tests/e2e/`                         | Integration/component and browser tests                                                                  |
-| `aidlc/aidlc-docs/`                                | Feature records, templates and supporting project documentation                                          |
+| Path                                               | Responsibility                                                                                                             |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `src/payload.config.ts`                            | Collections, globals, admin views, adapters, endpoints and startup seeds                                                   |
+| `src/app/(frontend)/`                              | Public pages, layouts, styling and public API routes                                                                       |
+| `src/app/(payload)/`                               | Payload admin/API integration and generated admin import map                                                               |
+| `src/collections/`                                 | Users, roles, media, awards, news, podcasts, case studies, badges, solutions, logos, videos, LinkedIn and contact messages |
+| `src/globals/`                                     | Page and section content, navigation, header, footer and site settings                                                     |
+| `src/components/site/`, `src/data/get-*.ts`        | Public rendering and content loaders                                                                                       |
+| `src/components/admin/`, `src/admin/`              | Admin controls, organization and editor guidance                                                                           |
+| `src/components/ui/`, `src/blocks/`, `src/fields/` | Shared UI primitives and content/field definitions                                                                         |
+| `src/access/`, `src/endpoints/`                    | RBAC policies, resource permissions and custom endpoints                                                                   |
+| `src/pipeline/`, `src/studio/`                     | Podcast generation workflows and studio services                                                                           |
+| `src/linkedin/`                                    | LinkedIn connect, token encryption and publishing                                                                          |
+| `src/data/`                                        | Content loaders, seeds and data backfills                                                                                  |
+| `src/migrations/`, `scripts/ensure-*.sql`          | Migrations and additive database compatibility                                                                             |
+| `tests/int/`, `tests/e2e/`                         | Integration/component and browser tests                                                                                    |
+| `aidlc/aidlc-docs/`                                | Feature records, templates and supporting project documentation                                                            |
 
 ## Commands and local setup
 

@@ -25,7 +25,7 @@ Project: Unlocked Ventures
 | T24 | Additive SQL, types and import map                         | done   |                                                          |
 | T25 | Checks against a fake LinkedIn server                      | done   | AC-20–AC-25                                              |
 | T26 | One real post                                              | done   | User sent one public image post; LinkedIn returned a URN |
-| T27 | Pass the four variables through Deploy IONOS to the server | todo   | See handoff                                              |
+| T27 | Pass the four variables through Deploy IONOS to the server | done   | `write-remote-env.sh` writes the four values when all are set. Production redirect is the HTTPS apex callback. Workflow change is local until committed. |
 
 ## Later phases
 
@@ -91,6 +91,10 @@ server requests, and fetching an address the editor pastes needs an SSRF guard.
 
 - After deploy: grant **LinkedIn posts** and **LinkedIn page** to roles that need them, then add a
   **LinkedIn** item linking to `/linkedin` in Header menu.
-- Phase 2 needs four `LINKEDIN_*` variables. `.github/scripts/write-remote-env.sh` rewrites the server's
-  `.env` on each deploy and does not write them yet (T27), so values added there by hand are lost.
-- The local LinkedIn app belongs to a test company page; production needs its own app.
+- Phase 2 needs four `LINKEDIN_*` variables. Deploy IONOS now writes them from repository secrets
+  when all four are set. The production redirect must be
+  `https://unlockedventures.com/api/linkedin/callback` and must be listed on the LinkedIn app.
+- The earlier local LinkedIn app belonged to a test company page. Confirm the production app Auth
+  tab includes the apex callback before the next production deploy.
+- The T27 workflow change must be committed and merged to `main` before a `prod-*` tag can carry
+  the LinkedIn values onto the VPS.

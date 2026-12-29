@@ -28,6 +28,8 @@ registered as a site resource, a route that prefetches it and a client view.
 - LinkedIn version `202611`. LinkedIn retires versions after about a year; update it before then.
 - Environment: `LINKEDIN_CLIENT_ID`, `LINKEDIN_CLIENT_SECRET`, `LINKEDIN_REDIRECT_URI`,
   `LINKEDIN_TOKEN_KEY`. Without them the site works and Connect explains what is missing.
+  Deploy IONOS writes the four values from repository secrets when all four are set. Production
+  `LINKEDIN_REDIRECT_URI` is `https://unlockedventures.com/api/linkedin/callback`.
 
 ## Later phases
 

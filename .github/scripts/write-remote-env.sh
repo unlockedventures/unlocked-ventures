@@ -12,6 +12,30 @@ set -euo pipefail
 : "${GEMINI_API_KEY:?}"
 : "${NEXT_PUBLIC_SERVER_URL:?}"
 
+# LinkedIn posting is optional. When any of the four values is set, all four must be set.
+linkedin_present=0
+for name in LINKEDIN_CLIENT_ID LINKEDIN_CLIENT_SECRET LINKEDIN_REDIRECT_URI LINKEDIN_TOKEN_KEY; do
+  value="$(printf '%s' "${!name:-}" | tr -d '\r' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+  printf -v "$name" '%s' "$value"
+  if [[ -n "$value" ]]; then
+    linkedin_present=$((linkedin_present + 1))
+  fi
+done
+if [[ "$linkedin_present" -ne 0 && "$linkedin_present" -ne 4 ]]; then
+  echo "::error::LinkedIn posting needs LINKEDIN_CLIENT_ID, LINKEDIN_CLIENT_SECRET, LINKEDIN_REDIRECT_URI and LINKEDIN_TOKEN_KEY together." >&2
+  exit 1
+fi
+if [[ "$linkedin_present" -eq 4 ]]; then
+  if [[ "$LINKEDIN_REDIRECT_URI" != "https://unlockedventures.com/api/linkedin/callback" ]]; then
+    echo "::error::LINKEDIN_REDIRECT_URI must be https://unlockedventures.com/api/linkedin/callback" >&2
+    exit 1
+  fi
+  if [[ ! "$LINKEDIN_TOKEN_KEY" =~ ^[0-9a-fA-F]{64}$ ]]; then
+    echo "::error::LINKEDIN_TOKEN_KEY must be 64 hexadecimal characters." >&2
+    exit 1
+  fi
+fi
+
 umask 077
 env_file="$(mktemp)"
 trap 'rm -f -- "$env_file"' EXIT
@@ -64,6 +88,15 @@ UV_DATA_DIR=${UV_DATA_DIR:-/var/lib/unlocked-venture}
 UV_MEDIA_DIR=${UV_MEDIA_DIR:-/var/lib/unlocked-venture/media}
 ENSURE_SCHEMA_STRICT=1
 EOF
+
+if [[ "$linkedin_present" -eq 4 ]]; then
+  {
+    printf 'LINKEDIN_CLIENT_ID=%s\n' "$LINKEDIN_CLIENT_ID"
+    printf 'LINKEDIN_CLIENT_SECRET=%s\n' "$LINKEDIN_CLIENT_SECRET"
+    printf 'LINKEDIN_REDIRECT_URI=%s\n' "$LINKEDIN_REDIRECT_URI"
+    printf 'LINKEDIN_TOKEN_KEY=%s\n' "$LINKEDIN_TOKEN_KEY"
+  } >>"$env_file"
+fi
 
 # shellcheck source=ionos-ssh.sh
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/ionos-ssh.sh"

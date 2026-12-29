@@ -27,6 +27,15 @@
 #                         e.g. https://unlockedventures.com
 #                         Must NOT be http://127.0.0.1:3000 or localhost
 #
+# --- LINKEDIN (optional; set all four together or leave all unset) ------------
+# LINKEDIN_CLIENT_ID      LinkedIn app client id
+# LINKEDIN_CLIENT_SECRET  LinkedIn app client secret
+# LINKEDIN_REDIRECT_URI   Must be https://unlockedventures.com/api/linkedin/callback
+#                         and listed on the LinkedIn app Auth tab
+# LINKEDIN_TOKEN_KEY      64 hexadecimal characters. Changing it disconnects
+#                         every saved LinkedIn profile.
+# Without these four values the site still deploys and LinkedIn posting stays off.
+#
 # --- OPTIONAL (defaults applied on the VPS if unset) --------------------------
 # WHISPER_MODEL                 default: small
 # TRANSCRIBER_TIMEOUT_SECONDS   default: 43200   (12h)
@@ -130,6 +139,10 @@ jobs:
       TRANSCRIBER_SECRET: ${{ secrets.TRANSCRIBER_SECRET }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       NEXT_PUBLIC_SERVER_URL: ${{ secrets.NEXT_PUBLIC_SERVER_URL }}
+      LINKEDIN_CLIENT_ID: ${{ secrets.LINKEDIN_CLIENT_ID }}
+      LINKEDIN_CLIENT_SECRET: ${{ secrets.LINKEDIN_CLIENT_SECRET }}
+      LINKEDIN_REDIRECT_URI: ${{ secrets.LINKEDIN_REDIRECT_URI }}
+      LINKEDIN_TOKEN_KEY: ${{ secrets.LINKEDIN_TOKEN_KEY }}
       WHISPER_MODEL: ${{ secrets.WHISPER_MODEL }}
       TRANSCRIBER_TIMEOUT_SECONDS: ${{ secrets.TRANSCRIBER_TIMEOUT_SECONDS }}
       GENERATION_LOCK_HOURS: ${{ secrets.GENERATION_LOCK_HOURS }}

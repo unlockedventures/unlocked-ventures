@@ -259,6 +259,7 @@ is requested or included in the task scope.
 - `src/components/site/`, `src/data/get-*.ts`: public views and content loaders.
 - `src/access/`, `src/endpoints/`: RBAC and custom server endpoints.
 - `src/pipeline/`, `src/studio/`: podcast generation application functionality.
+- `src/linkedin/`: LinkedIn connect, token encryption and publishing.
 - `src/migrations/`, `scripts/ensure-*.sql`: additive database compatibility.
 - `src/payload-types.ts`, `src/app/(payload)/admin/importMap.js`: generated output.
 - Deploy packaging: Dockerfiles, `docker-compose*.yml`, `.github/workflows`,
@@ -278,6 +279,22 @@ is requested or included in the task scope.
 - “Published in header” affects only the header; homepage reuse is independent.
 - Preserve existing icons, descriptions and legacy stored editor content.
   Do not run destructive seeds to establish source associations.
+
+## LinkedIn posting
+
+Editors write posts in the admin; they show at `/linkedin` and can be published
+to a connected personal profile. Company page publishing is not built. The site
+shows posts stored in Payload or LinkedIn's own embed, never a feed read from the
+LinkedIn API. Unit: `aidlc/aidlc-docs/units/linkedin-post-sharing/`.
+
+Posting needs `LINKEDIN_CLIENT_ID`, `LINKEDIN_CLIENT_SECRET`,
+`LINKEDIN_REDIRECT_URI` and `LINKEDIN_TOKEN_KEY`; the site works without them.
+Changing the token key disconnects every saved profile. In production they come
+from repository secrets through `.github/scripts/write-remote-env.sh`, which
+rewrites the VPS `.env` on each deploy, so hand edits there are lost. Set all
+four secrets or none; the production redirect is
+`https://unlockedventures.com/api/linkedin/callback`. Posting goes to a personal
+profile only, and the connection must be renewed about every 60 days.
 
 ## Current verification preference
 
@@ -334,14 +351,14 @@ abbreviation:
 The clock is `14h-45m-33s`, with hyphens and no colon, so the name can be sent in Teams and saved on Windows.
 Stamp: `TZ=Asia/Dhaka LC_TIME=C date +%Y-%b-%d-bdt-%Hh-%Mm-%Ss`.
 
-Example: `backup-of-db-and-media-at-2026-Dec-17-bdt-19h-40m-22s.tar.gz` (latest
-live DB + media pull on 17 Dec 2026, 124 MB). Inside it: custom `database.dump`
-(365315 bytes) and `media/` (266 files, 148844889 bytes). The site stayed up
-(HTTP 200). The VPS `/tmp` copy was removed after download. Live Postgres and
-media were not changed.
+Example: `backup-of-db-and-media-at-2026-Dec-29-bdt-16h-41m-52s.tar.gz` (latest
+live DB + media pull, before the 29 Dec release, 129496873 bytes). Inside it:
+custom `database.dump` (373582 bytes) and `media/` (266 files, 148844889 bytes).
+The site stayed up (HTTP 200). The VPS `/tmp` copy was removed after download.
+Live Postgres and media were not changed.
 
-Previous pull, still kept: `backup-of-db-and-media-at-2026-Dec-10-bdt-19h-34m-48s.tar.gz`
-(124 MB; `database.dump` 364865 bytes, 266 media files, 148844889 bytes).
+Earlier pulls, still kept: `…-2026-Dec-17-bdt-19h-40m-22s.tar.gz` and
+`…-2026-Dec-10-bdt-19h-34m-48s.tar.gz`.
 
 Same-day rename to the `14h-45m-33s` clock, bytes unchanged:
 `…-2026-Dec-03-bdt-19h-40m-00s.tar.gz`,
@@ -355,7 +372,7 @@ When `automation/` is present, the copy-paste dump is
 `automation/unlocked-venture-deployment.pdf` § Manual live backup with bash
 and scp, and `automation/WHEN-VPS-READY.md` §5b. Fill in `VPS_HOST`,
 `VPS_USER`, and `VPS_PASSWORD`. Current operator notes:
-`automation/2026-12-17-ai-context.md`. Older dated notes stay. Do not delete
+`automation/2026-12-29-ai-context.md`. Older dated notes stay. Do not delete
 them. Redirect `docker compose exec` stdin from `/dev/null` when the remote
 command is fed as a script, or the dump file is never written.
 
@@ -363,27 +380,27 @@ Adding new empty tables with additive `CREATE TABLE IF NOT EXISTS` does not
 rewrite existing rows. That work is not a reason to drop backups or replace the
 live database.
 
-## Production line (10 Dec 2026)
+## Production line (29 Dec 2026)
 
-Last successful production tag: **`prod-2026.12.7`** at `15855f0`. Deploy IONOS
-run 48558604464 succeeded. `prod-2026.12.6` at `c3a7865` (run 48068192665)
-succeeded before it. `prod-2026.12.5` at `d2a0719` (run 47821501418) is
-the release that serves public images from disk, retries a failed image load,
+Last successful production tag: **`prod-2026.12.8`** at `700d86f` (YouTube page
+and site breadcrumbs). Deploy IONOS run 50067507905 succeeded on 17 Dec 2026.
+Before it: `prod-2026.12.7` at `15855f0` (run 48558604464) and `prod-2026.12.6`
+at `c3a7865` (run 48068192665). `prod-2026.12.5` at `d2a0719` (run 47821501418)
+is the release that serves public images from disk, retries a failed image load,
 and greps the homepage health probe from a file. `prod-2026.12.4` failed that
 probe and rolled back.
 
-On 10 Dec 2026, annotated tag **`prod-2026.12.7`** was pushed on `origin/main`
-`15855f0` (homepage section spacing only). Deploy IONOS run 48558604464
-succeeded. That range does not rewrite existing Postgres rows or media.
+The LinkedIn feature (PR #7), a YouTube player modal fix and the LinkedIn secret
+pass-through are in the release after `prod-2026.12.8`. Check `git tag -l` and the
+Deploy IONOS runs for its tag and result.
 
 `main` also contains `74709c5`: Gitleaks runs only when Deploy IONOS calls it.
 A push to `main` does not deploy and does not start Gitleaks. The homepage
 health probe workflow still runs on pull requests and on `main`.
 
 Do not copy a tag number or commit from this section into a new release. Fetch
-and compare `origin/main` with the latest `prod-*` tag. After `prod-2026.12.7`,
-the next December tag is `prod-2026.12.8` only when `git tag -l 'prod-2026.12.*'`
-shows no higher `N`.
+and compare `origin/main` with the latest `prod-*` tag, and take the next `N`
+from `git tag -l 'prod-YYYY.MM.*'` for the current month.
 
 ## Git contributor hygiene (2026-11-30)
 
