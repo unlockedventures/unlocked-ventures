@@ -389,17 +389,14 @@ live database.
 
 ## Production line (29 Dec 2026)
 
-Last successful production tag: **`prod-2026.12.8`** at `700d86f` (YouTube page
-and site breadcrumbs). Deploy IONOS run 50067507905 succeeded on 17 Dec 2026.
-Before it: `prod-2026.12.7` at `15855f0` (run 48558604464) and `prod-2026.12.6`
-at `c3a7865` (run 48068192665). `prod-2026.12.5` at `d2a0719` (run 47821501418)
-is the release that serves public images from disk, retries a failed image load,
-and greps the homepage health probe from a file. `prod-2026.12.4` failed that
-probe and rolled back.
-
-The LinkedIn feature (PR #7), a YouTube player modal fix and the LinkedIn secret
-pass-through are in the release after `prod-2026.12.8`. Check `git tag -l` and the
-Deploy IONOS runs for its tag and result.
+Last successful production tag: **`prod-2026.12.10`** at `a429cf4` (LinkedIn
+posting and the YouTube player modal fix). Deploy IONOS run 52503882060 succeeded
+on 29 Dec 2026. `prod-2026.12.9` failed the secret scan and never reached the VPS
+(see § Deploy secret scan). Before these: `prod-2026.12.8` at `700d86f` (run
+50067507905) and `prod-2026.12.7` at `15855f0` (run 48558604464).
+`prod-2026.12.5` at `d2a0719` (run 47821501418) is the release that serves public
+images from disk, retries a failed image load, and greps the homepage health probe
+from a file. `prod-2026.12.4` failed that probe and rolled back.
 
 `main` also contains `74709c5`: Gitleaks runs only when Deploy IONOS calls it.
 A push to `main` does not deploy and does not start Gitleaks. The homepage
